@@ -125,3 +125,78 @@
 .shape-drop-row{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .shape-drop-row .game-drop-slot{min-width:36px;min-height:34px;padding:4px;font-size:10px}
 @media(max-width:650px){.attention-board{grid-template-columns:repeat(5,minmax(38px,1fr));gap:6px;padding:8px}.balance-play{gap:5px}.balance-pan{padding:7px;min-height:95px}.balance-beam{font-size:25px}.shape-target-grid{grid-template-columns:repeat(4,42px)}.shape-target{width:42px;height:42px}.game-drop-slot{min-width:48px;min-height:48px}}
+
+/* Zihin Kasifleri Studio: premium arcade presentation */
+.category-arcade{background:#fff;border:1px solid #e6eaf4;border-radius:24px;padding:clamp(16px,3vw,30px);box-shadow:0 18px 55px #1b2a4b12}
+.arcade-head{padding:4px 2px 22px;border-bottom:1px solid #edf0f6}
+.arcade-head h2{font:800 clamp(22px,3vw,30px)/1.15 Manrope,sans-serif;letter-spacing:-.8px;color:#192747;margin:7px 0}
+.arcade-head .muted{max-width:650px;font-size:13px}
+.arcade-hud{display:grid;grid-template-columns:130px minmax(150px,1fr) 100px 145px;gap:14px;align-items:center;margin:20px 0 14px;padding:15px 18px;background:linear-gradient(110deg,#111d39,#1d3158);border-radius:17px;color:white;box-shadow:0 9px 24px #14234424}
+.hud-stat{display:grid;gap:5px;min-width:0}
+.hud-stat>span,.hud-progress>div>span{font-size:8px;letter-spacing:1.3px;font-weight:800;color:#93a6d0}
+.hud-stat strong{font:800 19px Manrope;color:#fff;white-space:nowrap}
+.hud-stat strong small{font-size:11px;color:#91a1c4}
+.hud-stat strong.hud-done{font-size:11px;color:#7ee0b5}
+.hud-progress>div{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px}
+.hud-progress b{font-size:10px;color:#a7a1ff}
+.hud-progress i{height:7px;display:block;border-radius:10px;background:#ffffff1a;overflow:hidden}
+.hud-progress i span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#7e79ff,#63d8d0);transition:width .35s ease}
+.level-picker{border:0;background:#f6f7fb;padding:12px 14px;border-radius:14px;margin:0 0 14px}
+.level-picker>b{color:#697795}
+.level-buttons button{border-radius:9px;background:#fff;border-color:#e4e8f1;transition:transform .18s,background .18s,border-color .18s}
+.level-buttons button:hover{transform:translateY(-2px);border-color:#8b86f5}
+.level-buttons button.active{background:linear-gradient(145deg,#716cf0,#514dc4);box-shadow:0 5px 13px #625fe044}
+.level-difficulty{font-size:10px;letter-spacing:.5px;text-transform:uppercase}
+.arcade-game{position:relative;overflow:hidden;border:1px solid #e5e9f3;border-radius:20px;padding:clamp(15px,2.6vw,28px);background:radial-gradient(ellipse at 85% 0%,#eef0ff 0%,transparent 32%),linear-gradient(145deg,#f8f9fd,#f1f4fa)}
+.arcade-stage-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid #e3e8f2;color:#8993ad;font-size:8px;font-weight:800;letter-spacing:1.1px}
+.arcade-instructions{max-width:760px;margin:0 auto 20px}
+.arcade-instructions .game-tag{display:inline-flex;background:#e9eaff;color:#5e5bd0;border-radius:30px;padding:7px 11px}
+.arcade-instructions h3{font:800 clamp(18px,2.4vw,24px)/1.2 Manrope;color:#1e2d4d;letter-spacing:-.5px;margin:12px 0 7px}
+.arcade-instructions p{font-size:12px;color:#77839b;line-height:1.65}
+.category-play-area{position:relative;overflow:hidden;min-height:210px;padding:clamp(16px,3vw,30px);border:1px solid #e6eaf3;border-radius:18px;background:linear-gradient(150deg,#fff,#f9faff);box-shadow:0 10px 25px #1d2b4d0a}
+.category-play-area:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#9da8c51a 1px,transparent 1px);background-size:18px 18px}
+.category-play-area>*{position:relative}
+.logic-sequence{gap:10px;padding:17px 12px;background:#f3f5fb;border:1px solid #e8ebf4;border-radius:15px}
+.logic-token{width:clamp(42px,6vw,58px);height:clamp(42px,6vw,58px);border-radius:15px;font-size:28px;box-shadow:inset 0 1px #fff,0 4px 10px #202d4c0d}
+.game-drop-row{gap:10px}
+.game-drop-slot{min-width:66px;min-height:62px;border:2px dashed #b6b5e9;background:#f3f2ff;border-radius:14px;transition:.18s;box-shadow:inset 0 1px #fff}
+.game-drop-slot:hover{transform:translateY(-2px);border-color:#716cf0}
+.game-drop-slot.filled-cell{border:1px solid #7bc6a3;background:linear-gradient(145deg,#e9faf2,#dff5e9);color:#197a55;box-shadow:0 4px 12px #3ca77a1a}
+.category-play-area .piece-tray{background:#f1f3fa;border:1px solid #e5e9f2;border-radius:16px;padding:15px;gap:11px}
+.category-play-area .drag-piece,.shape-piece{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,#7772f1,#4c4bc3);box-shadow:0 8px 15px #34368d30,inset 0 1px #ffffff80;transition:transform .16s,box-shadow .16s}
+.category-play-area .drag-piece:hover,.shape-piece:hover{transform:translateY(-4px) rotate(-3deg);box-shadow:0 12px 18px #34368d38}
+.number-target{font:800 56px Manrope!important;letter-spacing:-2px;color:#5d5bd7!important;text-shadow:0 5px 15px #6965e52a}
+.maze-board{max-width:430px;padding:12px;gap:7px;background:#1b2947;border:1px solid #304366;border-radius:19px;box-shadow:0 14px 28px #17254225}
+.maze-cell{border:1px solid #e5e9f2;border-radius:10px;background:linear-gradient(145deg,#fff,#e9eef9);box-shadow:0 3px 6px #0d1c3610;transition:transform .13s,background .13s}
+.maze-cell:not(.wall):hover{transform:scale(1.06);border-color:#7773ed}
+.maze-cell.wall{background:linear-gradient(145deg,#536584,#293b5d);border-color:#71809b;box-shadow:inset 0 2px 5px #14213a}
+.maze-cell.path{background:linear-gradient(145deg,#c7f5df,#76d5aa);border-color:#5bbd8e;color:#126c4a}
+.attention-board{max-width:600px;padding:16px;gap:9px;background:#1c2947;border-radius:18px;box-shadow:0 12px 25px #17254224}
+.attention-cell{border:1px solid #e3e8f3;border-radius:12px;background:linear-gradient(145deg,#fff,#f0f3fa);box-shadow:0 4px 7px #111d3615;transition:transform .13s,border .13s}
+.attention-cell:hover{transform:scale(1.05);border-color:#817bf1}
+.attention-cell.found{background:linear-gradient(145deg,#d8f8e8,#83dbb0);border-color:#57bb8b}
+.arcade-cube-stage{height:300px;border:1px solid #dfe5f1;background:radial-gradient(circle at 50% 45%,#d9e2ff,#eef2fc 45%,#f8faff 75%);box-shadow:inset 0 0 40px #aab9e32b}
+.arcade-cube{width:126px;height:126px;filter:drop-shadow(0 18px 14px #1a285b30)}
+.arcade-face{width:126px;height:126px;border:2px solid #ffffffc9;box-shadow:inset 0 0 28px #ffffff36,0 0 1px #172542}
+.arcade-face.front{transform:translateZ(63px)}
+.arcade-face.back{transform:rotateY(180deg) translateZ(63px)}
+.arcade-face.right{transform:rotateY(90deg) translateZ(63px)}
+.arcade-face.left{transform:rotateY(-90deg) translateZ(63px)}
+.arcade-face.top{transform:rotateX(90deg) translateZ(63px)}
+.arcade-face.bottom{transform:rotateX(-90deg) translateZ(63px)}
+.arcade-controls{padding:18px;border:1px solid #e5e9f2;background:#fff;border-radius:16px;box-shadow:0 8px 20px #1b2b4b0a}
+.arcade-controls b{font:800 14px Manrope}
+.arcade-controls strong{font:800 18px Manrope;color:#5b59d0}
+.balance-play{padding:22px;background:linear-gradient(180deg,#f5f7fc,#e9edf7);border:1px solid #e0e6f1;border-radius:18px}
+.balance-pan{background:linear-gradient(145deg,#fff,#e9eef8);border:1px solid #dfe5f0;box-shadow:0 7px 15px #1a294d12}
+.balance-pan strong{font:800 28px Manrope}
+.balance-beam{filter:drop-shadow(0 4px 3px #1b2b4b22);font-size:42px}
+.shape-target-grid{padding:13px;background:#1c2947;border-radius:18px;gap:6px;box-shadow:0 12px 25px #17254224}
+.shape-target{border-radius:9px;background:#fff;box-shadow:inset 0 2px 4px #14213a10}
+.shape-target.needed{background:linear-gradient(145deg,#eeedff,#dcdafe);border:2px dashed #7772eb}
+.shape-drop-row .game-drop-slot{min-width:44px;min-height:42px}
+.arcade-actions{justify-content:space-between;margin-top:20px;padding-top:15px;border-top:1px solid #e3e8f1}
+.arcade-actions .outline-btn,.arcade-actions .primary-btn{min-width:145px;border-radius:12px}
+.drag-success{background:linear-gradient(110deg,#e4faef,#d7f5e5);border:1px solid #a9e5c7;color:#16764e;padding:17px;font-size:14px;box-shadow:0 8px 18px #35a87816}
+.drag-hint{text-align:left;color:#8792a8;font-size:11px}
+@media(max-width:760px){.arcade-hud{grid-template-columns:1fr 1.5fr;gap:13px}.hud-stat strong{font-size:16px}.arcade-stage-top{font-size:7px}.arcade-actions .outline-btn,.arcade-actions .primary-btn{min-width:0;flex:1}.arcade-cube-stage{height:250px}}
