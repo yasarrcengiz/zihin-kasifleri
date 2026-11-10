@@ -47,3 +47,32 @@
 .arcade-answer-list button{min-width:60px;padding:10px 14px;border:1px solid #dfe4ef;border-radius:9px;background:white;color:#44516c;font-weight:800;cursor:pointer}
 .arcade-answer-list button.selected{border-color:#706bea;background:#f0efff;color:#5f5bd0}
 @media(max-width:650px){.category-arcade{padding:15px}.arcade-head{flex-direction:column}.arcade-switch{width:100%}.arcade-switch button{flex:1}.arcade-game{padding:13px}.arcade-grid{grid-template-columns:repeat(3,42px)}.arcade-grid span,.arcade-grid button{width:42px;height:42px}.arcade-3d-layout{grid-template-columns:1fr}.arcade-controls{justify-items:center}.arcade-controls>div{justify-content:center}}
+
+
+/* Touch-first, non-verbal drag and manipulate games */
+.drag-puzzle-layout{display:grid;grid-template-columns:minmax(240px,1fr) minmax(180px,.8fr);gap:28px;align-items:center;justify-items:center;padding:12px}
+.drag-board-wrap,.piece-tray-wrap{display:grid;justify-items:center;gap:12px}
+.drag-board-wrap>b,.piece-tray-wrap>b{font-size:10px;letter-spacing:1.2px;color:#76819a}
+.drag-board{display:grid;grid-template-columns:repeat(4,clamp(43px,7vw,62px));gap:7px;padding:11px;border-radius:15px;background:#e9edf7;box-shadow:inset 0 2px 8px #26365b12}
+.drag-cell{width:clamp(43px,7vw,62px);height:clamp(43px,7vw,62px);border-radius:9px;background:#fff;border:1px solid #dbe1ee;display:grid;place-items:center;transition:background .15s,transform .15s}
+.drag-cell.target-cell{background:#f0efff;border:2px dashed #8a83ed}
+.drag-cell.target-cell span{width:13px;height:13px;border-radius:4px;background:#b7b2f4;opacity:.45}
+.drag-cell.filled-cell{border:2px solid #fff;box-shadow:0 3px 9px #29365b22}
+.piece-tray{display:grid;grid-template-columns:repeat(3,58px);gap:12px;padding:18px;border-radius:15px;background:#eef1f8;min-width:220px;min-height:140px;align-content:center;justify-content:center}
+.drag-piece{width:54px;height:54px;border:0;border-radius:13px;box-shadow:0 5px 12px #26365b22,inset 0 2px 2px #ffffff55;cursor:grab;touch-action:none;user-select:none}
+.drag-piece:active,.drag-piece.piece-held{transform:scale(1.12) rotate(-5deg);outline:3px solid #8179ed;outline-offset:3px;cursor:grabbing}
+.piece-count{font-size:11px;color:#78839a;text-align:center}
+.drag-hint{font-size:12px;text-align:center;color:#78839a;margin:16px 0 0}
+.drag-success{padding:14px;border-radius:12px;background:#e9f8f0;color:#168455;text-align:center;font-weight:800;margin-top:12px}
+.touch-cube{touch-action:none;cursor:grab;user-select:none}
+.touch-cube:active{cursor:grabbing}
+.arcade-face{font-size:0}
+.arcade-face.front{background:linear-gradient(145deg,#7771ed,#5651c8)}
+.arcade-face.back{background:linear-gradient(145deg,#3fc3c5,#168e9c)}
+.arcade-face.right{background:linear-gradient(145deg,#ffbd70,#dc8537)}
+.arcade-face.left{background:linear-gradient(145deg,#f18eb5,#c84f83)}
+.arcade-face.top{background:linear-gradient(145deg,#78d5a6,#379b6b)}
+.arcade-face.bottom{background:linear-gradient(145deg,#7696d6,#4262a2)}
+.cube-face-preview{display:flex;gap:7px;margin:4px 0}
+.cube-face-preview span{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 1px 2px #ffffff77}
+@media(max-width:650px){.drag-puzzle-layout{grid-template-columns:1fr;gap:22px}.drag-board{grid-template-columns:repeat(4,48px)}.drag-cell{width:48px;height:48px}.piece-tray{grid-template-columns:repeat(3,54px);min-width:200px}.drag-piece{width:50px;height:50px}}
