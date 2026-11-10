@@ -13,7 +13,7 @@ const META={
  arena:{title:"Muhafız Arenası",subtitle:"Enerji muhafızlarını aşarak çıkış kristaline ilerle.",world:"Kızıl Siper",accent:"copper",kind:"arena"},
  shapes:{title:"Kristal Mimarisi",subtitle:"Parçaları sürükleyip kristal kalıbını oluştur.",world:"Geometri Katedrali",accent:"ice",kind:"shapes"}
 };
-const SYMBOLS=["◆","▲","●","⬟","✦","■"];
+const SYMBOLS=["◆","▲","●","⬟","✧","■"];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function makeMaze(level){const walls=new Set();for(let i=0;i<25;i++){if(i!==0&&i!==24&&((i*7+level*11)%13)<(2+Math.floor(level/5)))walls.add(i)};[0,1,5,6,12,18,19,23,24].forEach(i=>walls.delete(i));return walls}
 export default function CategoryCrystal({category,studentName="Kaşif",onComplete}){
