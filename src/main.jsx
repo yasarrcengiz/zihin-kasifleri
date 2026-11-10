@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import "./style.css";
 import CategoryCrystal from "./CategoryCrystal.jsx";
+import NumbersMystery from "./NumbersMystery.jsx";
 
 const STORE = "zk-mvp-v1";
 const categories = [
@@ -776,7 +777,7 @@ function App(){
 }
 
 
-function CategoryArcade({category,studentName="Kaşif",onComplete}){
+function CategoryArcade({category,studentName="Kaşif",onComplete}){\n  if(category.id==="numbers") return <NumbersMystery studentName={studentName} onComplete={onComplete}/>;
   const [level,setLevel]=useState(1),[placed,setPlaced]=useState({}),[held,setHeld]=useState(null),[selected,setSelected]=useState([]),[path,setPath]=useState([0]),[found,setFound]=useState([]),[rotation,setRotation]=useState({x:-24,y:-32}),[moves,setMoves]=useState(0),[completed,setCompleted]=useState(false),[dragOrigin,setDragOrigin]=useState(null),[elapsed,setElapsed]=useState(0),[hintOpen,setHintOpen]=useState(false),[hintUsed,setHintUsed]=useState(false);
   const reset=()=>{setPlaced({});setHeld(null);setSelected([]);setPath([0]);setFound([]);setRotation({x:-24,y:-32});setMoves(0);setCompleted(false);setElapsed(0);setHintOpen(false);setHintUsed(false)};
   const chooseLevel=n=>{setLevel(n);reset()};
