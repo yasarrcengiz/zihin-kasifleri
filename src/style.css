@@ -200,3 +200,33 @@
 .drag-success{background:linear-gradient(110deg,#e4faef,#d7f5e5);border:1px solid #a9e5c7;color:#16764e;padding:17px;font-size:14px;box-shadow:0 8px 18px #35a87816}
 .drag-hint{text-align:left;color:#8792a8;font-size:11px}
 @media(max-width:760px){.arcade-hud{grid-template-columns:1fr 1.5fr;gap:13px}.hud-stat strong{font-size:16px}.arcade-stage-top{font-size:7px}.arcade-actions .outline-btn,.arcade-actions .primary-btn{min-width:0;flex:1}.arcade-cube-stage{height:250px}}
+
+/* Challenge progression, coaching and rewards */
+.arcade-hud{grid-template-columns:110px minmax(150px,1fr) 76px 86px 100px}
+.hud-stat strong{font-size:16px}
+.hud-stat .hud-tier{font-size:11px;letter-spacing:.8px;color:#a9a4ff}
+.level-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:9px}
+.level-meta .level-difficulty{font-size:9px;letter-spacing:1px;font-weight:800;color:#75819a}
+.hint-trigger{border:1px solid #d9d8ff;background:#fff;color:#5d59ce;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:800;transition:.18s}
+.hint-trigger:hover{background:#eeedff;transform:translateY(-1px)}
+.hint-trigger.hint-used{border-color:#dce2ee;color:#7c879b}
+.smart-hint{display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:13px 16px;border:1px solid #dedcff;border-radius:14px;background:linear-gradient(100deg,#f0efff,#f8f7ff)}
+.smart-hint>span{flex:none;color:#625ed1;font-size:8px;font-weight:900;letter-spacing:1px}
+.smart-hint p{margin:0;color:#5d6680;font-size:12px;line-height:1.6}
+.game-success{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.game-success>div:first-child{display:grid;gap:5px}
+.game-success strong{font-size:12px;letter-spacing:.6px}
+.game-success p{margin:0;font-size:11px;opacity:.8}
+.game-success>b{font-size:15px;color:#138052}
+.earned-stars{font-size:21px;letter-spacing:2px;color:#e5a52c;text-shadow:0 2px 8px #e5a52c30}
+.arcade-actions{position:sticky;bottom:8px;z-index:4;background:#ffffffed;backdrop-filter:blur(12px);border:1px solid #e7eaf2;border-radius:15px;padding:12px;margin-top:20px;box-shadow:0 8px 25px #1a294d12}
+.arcade-stage-top span:last-child{padding:5px 9px;background:#f0efff;border-radius:30px;color:#6560d1}
+.arcade-game{background:radial-gradient(ellipse at 90% 0%,#e7eaff 0%,transparent 30%),linear-gradient(145deg,#fbfcff,#f0f3fa)}
+.category-play-area{min-height:245px}
+.drag-piece{touch-action:none;user-select:none}
+.game-drop-slot{display:grid;place-items:center;text-align:center;padding:8px;font-size:11px;font-weight:800;color:#9a9fb4}
+.game-drop-slot.filled-cell{font-size:19px}
+.arcade-cube-stage{cursor:grab;touch-action:none;perspective:900px}
+.arcade-cube-stage:active{cursor:grabbing}
+.attention-cell,.maze-cell,.sym-cell,.shape-target{user-select:none}
+@media(max-width:760px){.arcade-hud{grid-template-columns:1fr 1fr 1fr}.hud-progress{grid-column:span 3;grid-row:2}.smart-hint{align-items:flex-start;flex-direction:column;gap:6px}.game-success{align-items:flex-start}.arcade-actions{position:static}}
