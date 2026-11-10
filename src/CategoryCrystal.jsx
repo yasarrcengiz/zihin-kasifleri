@@ -23,7 +23,7 @@ export default function CategoryCrystal({category,studentName="Kaşif",onComplet
  const target=useMemo(()=>{const n=3+Math.floor((level-1)/4);const vals=Array.from({length:n},(_,i)=>((i*7+level*3)%9)+1);return vals.reduce((a,b)=>a+b,0)},[level]);
  const numbers=useMemo(()=>{const n=3+Math.floor((level-1)/4);return Array.from({length:n+2},(_,i)=>((i*7+level*3)%9)+1)},[level]);
  const sequence=useMemo(()=>Array.from({length:4+Math.floor((level-1)/5)},(_,i)=>(i*2+level)%4),[level]);
- const expected=useMemo(()=>sequence[sequence.length-1],[sequence]);
+ const expected=useMemo(()=>((sequence.length*2+level)%4),[sequence.length,level]);
  const mazeWalls=useMemo(()=>{const w=makeMaze(level);[0,1,2,7,12,17,22,23,24].forEach(i=>w.delete(i));return w},[level]);
  const rune=useMemo(()=>Array.from({length:4+Math.floor((level-1)/5)},(_,i)=>String.fromCharCode(65+((i*5+level*3)%26))),[level]);
  const targetRune=rune.slice().reverse().join("");
