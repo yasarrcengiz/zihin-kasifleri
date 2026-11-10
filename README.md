@@ -1,3 +1,22 @@
+# Zihin Kaşifleri
+
+## Kristal Görevi: 3B macera modu
+
+Öğrenci ana ekranında **Kristal Görevi** kartı, Three.js ile oluşturulmuş gerçek zamanlı 3B macerayı açar.
+
+- 20 bölüm, 10 farklı biyom paleti ve kademeli zorluk
+- WASD / ok tuşlarıyla hareket, Space ile zıplama, ESC ile duraklatma
+- Kristal toplama, engel çarpışmaları, devriye gezen enerji küreleri, can sistemi ve çıkış kapısı
+- Bölüm kilidi, tamamlanan bölümler ve en iyi sürelerin tarayıcıda saklanması
+- Yüksek / orta / performans grafik seçenekleri ve açılıp kapatılabilen ses efektleri
+- Öğrenci hesabından çıkmadan mevcut platforma geri dönüş
+
+**Kontroller:** WASD veya ok tuşları = hareket · Space = zıpla · ESC = duraklat
+
+> Bu, platforma eklenen ilk kapsamlı 3B macera modülüdür. İlerleme şu anda kullanılan cihazın tarayıcısında saklanır; hesaplar arasında sunucu senkronizasyonu yoktur. EXE paketi, çevrimiçi çok oyunculu özellik, tam envanter/ekipman sistemi ve gelişmiş NPC görevleri bu sürümde bulunmaz.
+
+---
+
 # Zihin Kaşifleri MVP
 
 5. sınıf öğrencileri için bulmaca ve zekâ oyunları platformunun ilk çalışan arayüz prototipi.
