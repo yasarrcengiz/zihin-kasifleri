@@ -713,7 +713,7 @@ function readData(){ try { const x=JSON.parse(localStorage.getItem(STORE)); if(!
 function writeData(x){ localStorage.setItem(STORE,JSON.stringify(x)); }
 function App(){
   const [db,setDb]=useState(readData);
-  const [session,setSession]=useState(null);
+  const [session,setSession]=useState(()=>{try{return JSON.parse(localStorage.getItem("zk-session-v1"))||null}catch{return null}});
   const [adminPass,setAdminPass]=useState("");
   const [loginName,setLoginName]=useState("");
   const [loginPin,setLoginPin]=useState("");
@@ -733,6 +733,7 @@ function App(){
   const [assignmentClass,setAssignmentClass]=useState("c5a");
 
   useEffect(()=>writeData(db),[db]);
+  useEffect(()=>{if(session)localStorage.setItem("zk-session-v1",JSON.stringify(session));else localStorage.removeItem("zk-session-v1");},[session]);
   const update=(fn)=>setDb(old=>{const copy=structuredClone(old);fn(copy);return copy;});
   const isAdmin=session?.role==="admin";
   const student=session?.role==="student" ? db.students.find(s=>s.id===session.id) : null;
@@ -790,7 +791,9 @@ function CategoryArcade({category,onComplete}){
   const target=patterns[category.id]||patterns.shapes;
   const colors=["#6c63df","#28aeb8","#f2a34a","#e36f9a","#55ad83","#5576b9"];
   const putPiece=(cell)=>{
-    if(held===null||completed)return;
+    if(held===null||completed||!target.includes(cell)||placed[cell]!==undefined||Object.values(placed).includes(held))return;
+    const expectedPiece=target.indexOf(cell);
+    if(held!==expectedPiece)return;
     setPlaced(old=>{const next={...old,[cell]:held};const count=Object.keys(next).length;if(count===target.length&&target.every(n=>next[n]!==undefined)){setCompleted(true);onComplete?.();}return next;});
     setHeld(null);
   };
@@ -802,8 +805,8 @@ function CategoryArcade({category,onComplete}){
     <div className="arcade-head"><div><p className="eyebrow">ELİNLE OYNA · DENE · KEŞFET</p><h2>{category.name}</h2><p className="muted">Soruları işaretleme yok. Parçaları sürükle, yerleştir, şekilleri hareket ettir.</p></div><div className="arcade-switch"><button className={mode==="2d"?"active":""} onClick={()=>{setMode("2d");reset()}}>▦ 2B OYUN</button><button className={mode==="3d"?"active":""} onClick={()=>{setMode("3d");reset()}}>◇ 3B OYUN</button></div></div>
     {mode==="2d"?<div className="arcade-game">
       <div className="arcade-instructions"><span className="game-tag two-d">SÜRÜKLE VE YERLEŞTİR</span><h3>Deseni parçaları taşıyarak tamamla</h3><p>Alttaki renkli parçaları parmağınla veya farenle tut. Üstteki boş hedef karelere sürükleyip bırak.</p></div>
-      <div className="drag-puzzle-layout"><div className="drag-board-wrap"><b>HEDEF TAHTA</b><div className="drag-board">{Array.from({length:16},(_,i)=><div key={i} onPointerUp={()=>putPiece(i)} data-drop-cell={i} className={`drag-cell ${target.includes(i)?"target-cell":""} ${placed[i]!==undefined?"filled-cell":""}`} style={placed[i]!==undefined?{background:colors[placed[i]%colors.length]}:{}}>{target.includes(i)&&placed[i]===undefined?<span/>:null}</div>)}</div></div><div className="piece-tray-wrap"><b>TAŞINABİLİR PARÇALAR</b><div className="piece-tray">{Array.from({length:target.length},(_,i)=>i).filter(piece=>!Object.values(placed).includes(piece)).map(piece=><button key={piece} className={`drag-piece ${held===piece?"piece-held":""}`} style={{background:colors[piece%colors.length],touchAction:"none"}} onPointerDown={e=>{e.preventDefault();setHeld(piece)}} onPointerUp={e=>{const drop=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-drop-cell]");if(drop)putPiece(Number(drop.dataset.dropCell))}} aria-label="Renkli oyun parçası"><span/></button>)}</div><p className="piece-count">{Object.keys(placed).length} / {target.length} parça yerleşti</p></div></div>
-      {completed?<div className="game-success drag-success">🎉 Harika! Bütün parçaları doğru yerlere yerleştirdin.</div>:<p className="drag-hint">Bir parçayı tut ve hedef tahtadaki parlayan karelerden birine bırak.</p>}
+      <div className="drag-puzzle-layout"><div className="drag-board-wrap"><b>HEDEF TAHTA</b><div className="drag-board">{Array.from({length:16},(_,i)=><div key={i} onPointerUp={()=>putPiece(i)} data-drop-cell={i} className={`drag-cell ${target.includes(i)?"target-cell":""} ${placed[i]!==undefined?"filled-cell":""}`} style={placed[i]!==undefined?{background:colors[placed[i]%colors.length]}:{}}>{target.includes(i)&&placed[i]===undefined?<span style={{background:colors[target.indexOf(i)]}}/>:null}</div>)}</div></div><div className="piece-tray-wrap"><b>TAŞINABİLİR PARÇALAR</b><div className="piece-tray">{Array.from({length:target.length},(_,i)=>i).filter(piece=>!Object.values(placed).includes(piece)).map(piece=><button key={piece} className={`drag-piece ${held===piece?"piece-held":""}`} style={{background:colors[piece%colors.length],touchAction:"none"}} onPointerDown={e=>{e.preventDefault();setHeld(piece)}} onPointerUp={e=>{const drop=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-drop-cell]");if(drop)putPiece(Number(drop.dataset.dropCell))}} aria-label="Renkli oyun parçası"><span/></button>)}</div><p className="piece-count">{Object.keys(placed).length} / {target.length} parça yerleşti</p></div></div>
+      {completed?<div className="game-success drag-success">🎉 Harika! Bütün parçaları doğru yerlere yerleştirdin.</div>:<p className="drag-hint">Her parçanın tahtada kendine ait bir yeri var. Yanlış parçayı bırakırsan yerleşmez. İpuçlarını renklerden takip et.</p>}
       <div className="arcade-actions"><button className="outline-btn" onClick={reset}>Yeniden başla</button></div>
     </div>:<div className="arcade-game">
       <div className="arcade-instructions"><span className="game-tag three-d">DOKUN · SÜRÜKLE · DÖNDÜR</span><h3>3 boyutlu cismi elinle keşfet</h3><p>Küpü farenle veya parmağınla tutup her yöne sürükle. Perspektif değiştikçe yüzlerini ve köşelerini keşfet.</p></div>
