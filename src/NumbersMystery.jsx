@@ -9,7 +9,7 @@ function tone(on,f=620){if(!on)return;try{const C=window.AudioContext||window.we
 export default function NumbersMystery({studentName="Kaşif",onComplete}){
  const mount=useRef(null),raf=useRef(0),engine=useRef(null),keys=useRef({}),pausedRef=useRef(paused);\n pausedRef.current=paused;
  const [save,setSave]=useState(()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{unlocked:1,completed:[],best:{}}}catch{return {unlocked:1,completed:[],best:{}}}});
- const [screen,setScreen]=useState("menu"),[level,setLevel]=useState(1),[paused,setPaused]=useState(false),[terminal,setTerminal]=useState(-1),[puzzle,setPuzzle]=useState(null),[picked,setPicked]=useState([]),[feedback,setFeedback]=useState(""),[sound,setSound]=useState(true),[quality,setQuality]=useState("high"),[hud,setHud]=useState({energy:0,required:3,lives:3,time:0}),[showControls,setShowControls]=useState(false);
+ const [screen,setScreen]=useState("menu"),[level,setLevel]=useState(1),[paused,setPaused]=useState(false),[terminal,setTerminal]=useState(-1),[puzzle,setPuzzle]=useState(null),[picked,setPicked]=useState([]),[feedback,setFeedback]=useState(""),[sound,setSound]=useState(true),[quality,setQuality]=useState("high"),[hud,setHud]=useState({energy:0,required:3,lives:3,time:0}),[showControls,setShowControls]=useState(false);\n const pausedRef=useRef(false); pausedRef.current=paused;
  useEffect(()=>{localStorage.setItem(SAVE,JSON.stringify(save))},[save]);
  const current=LEVELS[level-1],start=n=>{setLevel(n);setPaused(false);setPuzzle(null);setTerminal(-1);setScreen("game")},back=()=>{setPaused(false);setPuzzle(null);setScreen("menu")};
  useEffect(()=>{
