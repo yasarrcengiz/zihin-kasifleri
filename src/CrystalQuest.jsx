@@ -48,7 +48,7 @@ export default function CrystalQuest({onExit,studentName="Kaşif"}){
  const mount=useRef(null),engine=useRef(null),keys=useRef({}),progressRef=useRef(null),pausedRef=useRef(false);
  const [save,setSave]=useState(()=>{try{return JSON.parse(localStorage.getItem(SAVE_KEY))||{unlocked:1,completed:[],best:{},totalCrystals:0}}catch{return {unlocked:1,completed:[],best:{},totalCrystals:0}}});
  const [level,setLevel]=useState(1),[screen,setScreen]=useState("menu"),[hud,setHud]=useState({crystals:0,required:3,lives:3,time:0}),[sound,setSound]=useState(true),[quality,setQuality]=useState("high"),[showControls,setShowControls]=useState(false),[message,setMessage]=useState("Kristalleri topla, çıkış kapısını aç!"),[final,setFinal]=useState(false),[paused,setPaused]=useState(false);
- progressRef.current={sound,level};pausedRef.current=paused;
+ progressRef.current={sound,level};pausedRef.current=paused;pausedRef.current=paused;
  useEffect(()=>{localStorage.setItem(SAVE_KEY,JSON.stringify(save))},[save]);
  const startLevel=(num)=>{setLevel(num);setPaused(false);setScreen("game");setMessage("Kristalleri topla, çıkış kapısını aç!");setFinal(false)};
  useEffect(()=>{
