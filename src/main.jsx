@@ -78,7 +78,7 @@ function App(){
   const totalPoints=myAttempts.reduce((n,a)=>n+(a.points||0),0);
   const filteredStudents=db.students.filter(s=>(selectedClass==="all"||s.classId===selectedClass)&&(`${s.name} ${s.code}`).toLowerCase().includes(search.toLowerCase()));
 
-  function adminLogin(e){e.preventDefault();if(adminPass==="Zihin2026!"){setSession({role:"admin"});setView("overview");setError("");}else setError("Yönetici parolası hatalı.");}
+  function adminLogin(e){e.preventDefault();if(adminPass==="147258"){setSession({role:"admin"});setView("overview");setError("");}else setError("Yönetici parolası hatalı.");}
   function studentLogin(e){e.preventDefault();const matches=db.students.filter(x=>x.name.trim().toLocaleLowerCase("tr-TR")===loginName.trim().replace(/\\s+/g," ").toLocaleLowerCase("tr-TR")&&x.active);if(matches.length>1){setError("Bu isimle birden fazla öğrenci kayıtlı. Öğretmeninden destek iste.");return;}const s=matches[0];if(s&&s.pin===loginPin){setSession({role:"student",id:s.id});setError("");}else setError("Ad soyad veya PIN hatalı. Bilgilerini kontrol et.");}
   function logout(){setSession(null);setAdminPass("");setLoginPin("");setLoginName("");setActivePuzzle(null);setFeedback(null);}
   function addStudent(e){e.preventDefault();if(!newName.trim()||!newClass)return;const code="ZK"+db.classes.find(c=>c.id===newClass).name.replace("/","")+"-"+Math.random().toString(36).slice(2,7).toUpperCase();const pin=String(Math.floor(100000+Math.random()*900000));update(d=>d.students.push({id:crypto.randomUUID(),name:newName.trim(),code,pin,classId:newClass,active:true,createdAt:Date.now()}));setNewName("");setModal("created");}
