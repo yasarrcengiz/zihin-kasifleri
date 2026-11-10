@@ -777,41 +777,50 @@ function App(){
 
 function CategoryArcade({category,onComplete}){
   const [mode,setMode]=useState("2d");
+  const [level,setLevel]=useState(1);
   const [placed,setPlaced]=useState({});
   const [held,setHeld]=useState(null);
   const [rotation,setRotation]=useState({x:-24,y:-32});
   const [dragOrigin,setDragOrigin]=useState(null);
   const [completed,setCompleted]=useState(false);
   const [cubeCount,setCubeCount]=useState(0);
-  const patterns={
-    logic:[0,1,4,5,8,9],numbers:[0,2,3,5,8,10],strategy:[0,1,2,4,8,9],
-    codes:[0,4,5,6,9,10],spatial:[1,2,4,5,6,9],attention:[0,3,5,6,10,11],
-    problems:[0,1,5,6,9,10],arena:[1,4,5,6,9,10],shapes:[0,1,4,5,8,9]
-  };
-  const target=patterns[category.id]||patterns.shapes;
-  const colors=["#6c63df","#28aeb8","#f2a34a","#e36f9a","#55ad83","#5576b9"];
+  const templates=[
+    [0,1,4,5,8,9],[0,1,2,5,9,13],[0,4,5,6,10,14],[1,2,4,5,6,9],
+    [0,1,2,4,8,12],[2,3,5,6,7,10],[0,4,8,9,10,11],[1,5,6,7,10,14],
+    [0,1,5,9,10,14],[3,6,7,8,9,12],[0,1,2,6,10,14],[2,4,5,6,8,10,12],
+    [0,1,4,5,6,9,10],[1,2,5,6,9,10,13],[0,3,4,5,6,7,10],
+    [0,1,2,4,5,6,8,9],[1,4,5,6,7,9,10,14],[0,2,4,5,7,8,10,13],
+    [0,1,3,4,5,7,8,9,12],[1,2,4,5,6,8,9,10,13,14]
+  ];
+  const categoryShift=categories.findIndex(c=>c.id===category.id)%4;
+  const rotateCell=(cell,turns)=>{let r=Math.floor(cell/4),c=cell%4;for(let i=0;i<turns;i++){const next=c;c=3-r;r=next;}return r*4+c;};
+  const target=[...new Set(templates[level-1].map(cell=>rotateCell(cell,categoryShift)))].sort((a,b)=>a-b);
+  const colors=["#6c63df","#28aeb8","#f2a34a","#e36f9a","#55ad83","#5576b9","#b56bd1","#d18b39","#4b9dcb","#d15e69"];
+  const trayOrder=target.map((_,i)=>i).sort((a,b)=>((a*7+level*3+categoryShift*5)%17)-((b*7+level*3+categoryShift*5)%17));
   const putPiece=(cell)=>{
     if(held===null||completed||!target.includes(cell)||placed[cell]!==undefined||Object.values(placed).includes(held))return;
     const expectedPiece=target.indexOf(cell);
     if(held!==expectedPiece)return;
-    setPlaced(old=>{const next={...old,[cell]:held};const count=Object.keys(next).length;if(count===target.length&&target.every(n=>next[n]!==undefined)){setCompleted(true);onComplete?.();}return next;});
+    setPlaced(old=>{const next={...old,[cell]:held};if(Object.keys(next).length===target.length&&target.every(n=>next[n]!==undefined)){setCompleted(true);onComplete?.();}return next;});
     setHeld(null);
   };
   const reset=()=>{setPlaced({});setHeld(null);setCompleted(false);setCubeCount(0);setRotation({x:-24,y:-32})};
+  const chooseLevel=n=>{setLevel(n);reset();};
   const startRotate=e=>{if(e.button!==undefined&&e.button!==0)return;e.currentTarget.setPointerCapture?.(e.pointerId);setDragOrigin({x:e.clientX,y:e.clientY,rx:rotation.x,ry:rotation.y});};
   const moveRotate=e=>{if(!dragOrigin)return;setRotation({x:Math.max(-80,Math.min(80,dragOrigin.rx-(e.clientY-dragOrigin.y)*.8)),y:dragOrigin.ry+(e.clientX-dragOrigin.x)*.8});};
   const stopRotate=()=>{if(dragOrigin){setDragOrigin(null);setCubeCount(n=>n+1);}};
   return <section className="panel category-arcade">
-    <div className="arcade-head"><div><p className="eyebrow">ELİNLE OYNA · DENE · KEŞFET</p><h2>{category.name}</h2><p className="muted">Soruları işaretleme yok. Parçaları sürükle, yerleştir, şekilleri hareket ettir.</p></div><div className="arcade-switch"><button className={mode==="2d"?"active":""} onClick={()=>{setMode("2d");reset()}}>▦ 2B OYUN</button><button className={mode==="3d"?"active":""} onClick={()=>{setMode("3d");reset()}}>◇ 3B OYUN</button></div></div>
+    <div className="arcade-head"><div><p className="eyebrow">ELİNLE OYNA · DENE · KEŞFET</p><h2>{category.name}</h2><p className="muted">Bu kategoride 20 ayrı görev var. Her seviyede farklı bir desen ve artan zorluk seni bekliyor.</p></div><div className="arcade-switch"><button className={mode==="2d"?"active":""} onClick={()=>{setMode("2d");reset()}}>▦ 2B OYUN</button><button className={mode==="3d"?"active":""} onClick={()=>{setMode("3d");reset()}}>◇ 3B OYUN</button></div></div>
+    <div className="level-picker"><b>GÖREVLER</b><div className="level-buttons">{Array.from({length:20},(_,i)=>i+1).map(n=><button key={n} className={level===n?"active":""} onClick={()=>chooseLevel(n)} aria-label={n+". görev"}>{n}</button>)}</div><span className="level-difficulty">Seviye {level}/20 · {target.length} parça</span></div>
     {mode==="2d"?<div className="arcade-game">
-      <div className="arcade-instructions"><span className="game-tag two-d">SÜRÜKLE VE YERLEŞTİR</span><h3>Deseni parçaları taşıyarak tamamla</h3><p>Alttaki renkli parçaları parmağınla veya farenle tut. Üstteki boş hedef karelere sürükleyip bırak.</p></div>
-      <div className="drag-puzzle-layout"><div className="drag-board-wrap"><b>HEDEF TAHTA</b><div className="drag-board">{Array.from({length:16},(_,i)=><div key={i} onPointerUp={()=>putPiece(i)} data-drop-cell={i} className={`drag-cell ${target.includes(i)?"target-cell":""} ${placed[i]!==undefined?"filled-cell":""}`} style={placed[i]!==undefined?{background:colors[placed[i]%colors.length]}:{}}>{target.includes(i)&&placed[i]===undefined?<span style={{background:colors[target.indexOf(i)]}}/>:null}</div>)}</div></div><div className="piece-tray-wrap"><b>TAŞINABİLİR PARÇALAR</b><div className="piece-tray">{Array.from({length:target.length},(_,i)=>i).filter(piece=>!Object.values(placed).includes(piece)).map(piece=><button key={piece} className={`drag-piece ${held===piece?"piece-held":""}`} style={{background:colors[piece%colors.length],touchAction:"none"}} onPointerDown={e=>{e.preventDefault();setHeld(piece)}} onPointerUp={e=>{const drop=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-drop-cell]");if(drop)putPiece(Number(drop.dataset.dropCell))}} aria-label="Renkli oyun parçası"><span/></button>)}</div><p className="piece-count">{Object.keys(placed).length} / {target.length} parça yerleşti</p></div></div>
-      {completed?<div className="game-success drag-success">🎉 Harika! Bütün parçaları doğru yerlere yerleştirdin.</div>:<p className="drag-hint">Her parçanın tahtada kendine ait bir yeri var. Yanlış parçayı bırakırsan yerleşmez. İpuçlarını renklerden takip et.</p>}
-      <div className="arcade-actions"><button className="outline-btn" onClick={reset}>Yeniden başla</button></div>
+      <div className="arcade-instructions"><span className="game-tag two-d">SÜRÜKLE VE YERLEŞTİR</span><h3>{level<6?"Desen Ustası":level<13?"Uzamsal Planlayıcı":"Zihin Mimarı"} · Görev {level}</h3><p>Parçaları karışık sıradan alıp hedef tahtasındaki doğru hücreye bırak. Parça sayısı arttıkça desen karmaşıklaşır. Yanlış yerleşim kabul edilmez.</p></div>
+      <div className="drag-puzzle-layout"><div className="drag-board-wrap"><b>HEDEF TAHTA</b><div className="drag-board">{Array.from({length:16},(_,i)=><div key={i} onPointerUp={()=>putPiece(i)} data-drop-cell={i} className={`drag-cell ${target.includes(i)?"target-cell":""} ${placed[i]!==undefined?"filled-cell":""}`} style={placed[i]!==undefined?{background:colors[placed[i]%colors.length]}:{}}>{target.includes(i)&&placed[i]===undefined?<span/>:null}</div>)}</div></div><div className="piece-tray-wrap"><b>TAŞINABİLİR PARÇALAR</b><div className="piece-tray">{trayOrder.filter(piece=>!Object.values(placed).includes(piece)).map(piece=><button key={piece} className={`drag-piece ${held===piece?"piece-held":""}`} style={{background:colors[piece%colors.length],touchAction:"none"}} onPointerDown={e=>{e.preventDefault();setHeld(piece)}} onPointerUp={e=>{const drop=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-drop-cell]");if(drop)putPiece(Number(drop.dataset.dropCell))}} aria-label={`Parça ${piece+1}`}> <span>{piece+1}</span></button>)}</div><p className="piece-count">{Object.keys(placed).length} / {target.length} parça yerleşti</p></div></div>
+      {completed?<div className="game-success drag-success">🎉 Görev {level} tamamlandı! Daha zor bir görev seni bekliyor.</div>:<p className="drag-hint">İpucu: Tahtadaki boş hedeflerin konumlarını incele. Her numaralı parçanın yalnızca bir doğru yeri var.</p>}
+      <div className="arcade-actions"><button className="outline-btn" onClick={reset}>Yeniden başla</button><button className="primary-btn" disabled={!completed||level===20} onClick={()=>chooseLevel(level+1)}>Sonraki görev →</button></div>
     </div>:<div className="arcade-game">
-      <div className="arcade-instructions"><span className="game-tag three-d">DOKUN · SÜRÜKLE · DÖNDÜR</span><h3>3 boyutlu cismi elinle keşfet</h3><p>Küpü farenle veya parmağınla tutup her yöne sürükle. Perspektif değiştikçe yüzlerini ve köşelerini keşfet.</p></div>
-      <div className="arcade-3d-layout"><div className="arcade-cube-stage touch-cube" onPointerDown={startRotate} onPointerMove={moveRotate} onPointerUp={stopRotate} onPointerCancel={stopRotate}><div className="arcade-cube" style={{transform:`rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`}}><div className="arcade-face front"/><div className="arcade-face back"/><div className="arcade-face right"/><div className="arcade-face left"/><div className="arcade-face top"/><div className="arcade-face bottom"/></div></div><div className="arcade-controls"><b>Keşif alanı</b><p className="muted">Küpü tutup sürükleyerek döndür. Ekrandaki yönü değiştirmek için dokunman yeterli.</p><div className="cube-face-preview">{colors.map((c,i)=><span key={i} style={{background:c}}/>)}</div><p className="piece-count">Küpü {cubeCount} kez hareket ettirdin.</p><button className="outline-btn" onClick={()=>setRotation({x:-24,y:-32})}>Başlangıç görünümüne dön</button></div></div>
-      <div className="drag-hint">Bu alanda cevap seçilmez. Oyun, doğrudan dokunma ve hareket ettirme ile oynanır.</div>
+      <div className="arcade-instructions"><span className="game-tag three-d">DOKUN · SÜRÜKLE · DÖNDÜR</span><h3>3 boyutlu cismi elinle keşfet</h3><p>Küpü her yöne döndür. Görev {level}: farklı açılardan bakarak yüz, köşe ve ayrıt ilişkilerini keşfet.</p></div>
+      <div className="arcade-3d-layout"><div className="arcade-cube-stage touch-cube" onPointerDown={startRotate} onPointerMove={moveRotate} onPointerUp={stopRotate} onPointerCancel={stopRotate}><div className="arcade-cube" style={{transform:`rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`}}><div className="arcade-face front"/><div className="arcade-face back"/><div className="arcade-face right"/><div className="arcade-face left"/><div className="arcade-face top"/><div className="arcade-face bottom"/></div></div><div className="arcade-controls"><b>Keşif alanı · Görev {level}</b><p className="muted">Küpü tutup sürükleyerek döndür. Her yeni açı, cismin farklı yüzlerini görmeni sağlar.</p><div className="cube-face-preview">{colors.slice(0,6).map((c,i)=><span key={i} style={{background:c}}/>)}</div><p className="piece-count">Küpü {cubeCount} kez hareket ettirdin.</p><button className="outline-btn" onClick={()=>setRotation({x:-24,y:-32})}>Başlangıç görünümüne dön</button></div></div>
+      <div className="drag-hint">3B keşif alanı dokunma ve hareketle çalışır. 2B görevlerde 20 ayrı yerleştirme bulmacası bulunur.</div>
     </div>}
   </section>;
 }
