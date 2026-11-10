@@ -18,7 +18,10 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function makeMaze(level){const walls=new Set();for(let i=0;i<25;i++){if(i!==0&&i!==24&&((i*7+level*11)%13)<(2+Math.floor(level/5)))walls.add(i)};[0,1,5,6,12,18,19,23,24].forEach(i=>walls.delete(i));return walls}
 export default function CategoryCrystal({category,studentName="Kaşif",onComplete}){
  const meta=META[category]||META.logic;
- const [level,setLevel]=useState(1),[done,setDone]=useState(false),[moves,setMoves]=useState(0),[message,setMessage]=useState("");
+ const progressKey="zk-category-crystal-"+category+"-"+studentName.trim().toLocaleLowerCase("tr-TR");
+ const [level,setLevel]=useState(()=>{try{return Math.max(1,Math.min(20,Number(JSON.parse(localStorage.getItem(progressKey))?.unlocked)||1))}catch{return 1}});
+ const [crystalCount,setCrystalCount]=useState(()=>{try{return Number(JSON.parse(localStorage.getItem(progressKey))?.crystals)||0}catch{return 0}});
+ const [done,setDone]=useState(false),[moves,setMoves]=useState(0),[message,setMessage]=useState("");
  const [picked,setPicked]=useState([]),[position,setPosition]=useState(0),[rotation,setRotation]=useState({x:0,y:0}),[found,setFound]=useState([]),[sides,setSides]=useState({}),[placed,setPlaced]=useState([]);
  const target=useMemo(()=>{const n=3+Math.floor((level-1)/4);const vals=Array.from({length:n},(_,i)=>((i*7+level*3)%9)+1);return vals.reduce((a,b)=>a+b,0)},[level]);
  const numbers=useMemo(()=>{const n=3+Math.floor((level-1)/4);return Array.from({length:n+2},(_,i)=>((i*7+level*3)%9)+1)},[level]);
@@ -33,7 +36,7 @@ export default function CategoryCrystal({category,studentName="Kaşif",onComplet
  const shapePieces=["triangle","square","diamond","hexagon"].slice(0,Math.min(2+Math.floor((level-1)/6),4));
  const arenaWalls=useMemo(()=>new Set([5,6,9,10].filter(x=>((x+level)%3)!==0)),[level]);
  useEffect(()=>{setDone(false);setMoves(0);setPicked([]);setPosition(0);setRotation({x:0,y:0});setFound([]);setSides({});setPlaced([]);setMessage("")},[level,category]);
- const finish=()=>{if(done)return;setDone(true);setMessage("Kristal çekirdeği etkinleştirildi. Harika keşif!");onComplete?.({category,level,crystals:1,moves})};
+ const finish=()=>{if(done)return;setDone(true);setCrystalCount(v=>v+1);setMessage("Kristal çekirdeği etkinleştirildi. Harika keşif!");try{const old=JSON.parse(localStorage.getItem(progressKey))||{unlocked:1,crystals:0};localStorage.setItem(progressKey,JSON.stringify({unlocked:Math.max(old.unlocked||1,Math.min(20,level+1)),crystals:(old.crystals||0)+1}))}catch{}onComplete?.({category,level,crystals:1,moves})};
  const reset=()=>{setDone(false);setMoves(0);setPicked([]);setPosition(0);setRotation({x:0,y:0});setFound([]);setSides({});setPlaced([]);setMessage("")};
  const next=()=>{setLevel(v=>v===20?1:v+1)};
  const tryLogic=(v)=>{if(done)return;setMoves(m=>m+1);if(v===expected)finish();else setMessage("Bu rün dizinin kuralına uymadı. Diziyi yeniden incele.")};
@@ -58,7 +61,7 @@ export default function CategoryCrystal({category,studentName="Kaşif",onComplet
  };
  return <section className={"cc-shell cc-"+meta.accent}>
   <div className="cc-visual"><div className="cc-orbit cc-orbit-one"/><div className="cc-orbit cc-orbit-two"/><div className="cc-crystal"><span/></div><div className="cc-visual-caption"><small>{meta.world.toUpperCase()} · KRİSTAL BÖLGESİ</small><b>SEKTÖR {String(level).padStart(2,"0")}</b></div></div>
-  <div className="cc-content"><div className="cc-topline"><span><Sparkles size={14}/> KRİSTAL SINAVI</span><span>{studentName} · {level}/20</span></div><h3>{meta.title}</h3><p className="cc-description">{meta.subtitle}</p><div className="cc-progress"><i style={{width:(done?100:Math.round((level-1)/20*100))+"%"}}/></div>
+  <div className="cc-content"><div className="cc-topline"><span><Sparkles size={14}/> KRİSTAL SINAVI</span><span>{studentName} · {level}/20 · {crystalCount} kristal</span></div><h3>{meta.title}</h3><p className="cc-description">{meta.subtitle}</p><div className="cc-progress"><i style={{width:(done?100:Math.round((level-1)/20*100))+"%"}}/></div>
    <div className="cc-game">{panel()}</div>
    {message&&<p className={"cc-message "+(done?"success":"")}>{message}</p>}
    {done?<div className="cc-result"><span><CheckCircle2/> KRİSTAL TOPLANDI</span><b>+{20+level*2} XP</b><button onClick={next}>{level===20?"Yeni döngü":"Sonraki kristal →"}</button></div>:<div className="cc-bottom"><span>✦ {moves} hamle</span><button onClick={reset}><RotateCcw size={13}/> Sıfırla</button><span><LockKeyhole size={12}/> {20-level} kristal kaldı</span></div>}
