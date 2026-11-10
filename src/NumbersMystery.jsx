@@ -7,7 +7,7 @@ const pad=n=>String(n).padStart(2,"0");
 function puzzleFor(level,index){const a=level*2+index+3,b=level+index*3+4,c=level%5+2;const scale=level<5?1:level<10?2:level<15?3:4,target=(a+b+c)*scale;return {target,tiles:[a*scale,b*scale,c*scale,(a+b)*scale+1,(b+c)*scale+2],title:["TOPLAMA DEVRESİ","ÇARPAN DENGESİ","İŞLEM ÖNCELİĞİ","BİLİNMEYENİ BUL"][Math.min(3,Math.floor((level-1)/5))]};}
 function tone(on,f=620){if(!on)return;try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.035;g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.16);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.16);o.onended=()=>c.close()}catch{}}
 export default function NumbersMystery({studentName="Kaşif",onComplete}){
- const mount=useRef(null),raf=useRef(0),engine=useRef(null),keys=useRef({}),pausedRef=useRef(paused);\n pausedRef.current=paused;
+ const mount=useRef(null),raf=useRef(0),engine=useRef(null),keys=useRef({});
  const [save,setSave]=useState(()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{unlocked:1,completed:[],best:{}}}catch{return {unlocked:1,completed:[],best:{}}}});
  const [screen,setScreen]=useState("menu"),[level,setLevel]=useState(1),[paused,setPaused]=useState(false),[terminal,setTerminal]=useState(-1),[puzzle,setPuzzle]=useState(null),[picked,setPicked]=useState([]),[feedback,setFeedback]=useState(""),[sound,setSound]=useState(true),[quality,setQuality]=useState("high"),[hud,setHud]=useState({energy:0,required:3,lives:3,time:0}),[showControls,setShowControls]=useState(false);\n const pausedRef=useRef(false); pausedRef.current=paused;
  useEffect(()=>{localStorage.setItem(SAVE,JSON.stringify(save))},[save]);
