@@ -22,18 +22,681 @@ const categories = [
 ];
 
 const puzzles = [
-  {id:"p1",cat:"logic",level:1,type:"choice",q:"Sayı ve şekil dizisindeki sıradaki şekil hangisi? ● ▲ ● ▲ ● ?",opts:["●","▲","■","◆"],a:1,why:"Dizi daire ve üçgen olarak sırayla tekrar ediyor."},
-  {id:"p2",cat:"logic",level:2,type:"choice",q:"Bütün LOR'lar MİK'tir. Bazı MİK'ler TAR'dır. Hangisi kesinlikle doğrudur?",opts:["Bütün LOR'lar TAR'dır","Bazı TAR'lar LOR'dur","Bütün LOR'lar MİK'tir","Hiçbir MİK TAR değildir"],a:2,why:"İlk öncül doğrudan bütün LOR'ların MİK olduğunu söyler."},
-  {id:"p3",cat:"numbers",level:1,type:"choice",q:"3 · 8 · 15 · 24 · ?",opts:["32","35","36","40"],a:1,why:"Farklar +5, +7, +9 şeklinde artıyor. Sıradaki fark +11, cevap 35."},
-  {id:"p4",cat:"numbers",level:2,type:"choice",q:"Bir sayının 3 katının 4 fazlası 25 ise sayı kaçtır?",opts:["6","7","8","9"],a:1,why:"3x + 4 = 25. Buradan 3x = 21 ve x = 7."},
-  {id:"p5",cat:"codes",level:1,type:"choice",q:"Her harfin alfabede bir sonraki harfe dönüştürüldüğü bir kodda KEDİ nasıl yazılır? (Türk alfabesi)",opts:["LF EJ","LF EJ","L F E İ","L F E J"],a:3,why:"Türk alfabesinde K→L, E→F, D→E, İ→J olur. Boşluksuz cevap LFEJ."},
-  {id:"p6",cat:"problems",level:1,type:"choice",q:"Bir çiftlikte tavuk ve tavşanların toplamı 5 hayvan, toplam ayak sayısı 14. Kaç tavşan vardır?",opts:["1","2","3","4"],a:1,why:"2 tavşan 8 ayak, 3 tavuk 6 ayak eder. Toplam 14 ayak."},
-  {id:"p7",cat:"shapes",level:1,type:"choice",q:"Bir karenin bir köşegeni çizildiğinde kaç üçgen oluşur?",opts:["1","2","3","4"],a:1,why:"Köşegen kareyi iki üçgene ayırır."},
-  {id:"p8",cat:"shapes",level:2,type:"choice",q:"Bir küpün kaç ayrıtı vardır?",opts:["8","10","12","14"],a:2,why:"Küpün 12 ayrıtı vardır."},
-  {id:"p9",cat:"spatial",level:1,type:"choice",q:"Bir küpün kaç yüzü vardır?",opts:["4","6","8","12"],a:1,why:"Küpün 6 kare yüzü vardır."},
-  {id:"p10",cat:"attention",level:1,type:"choice",q:"Hangisi diğerlerinden farklıdır?",opts:["Kare","Dikdörtgen","Üçgen","Dikdörtgen"],a:2,why:"Diğer şekiller dört kenarlıdır; üçgenin üç kenarı vardır."},
-  {id:"p11",cat:"strategy",level:1,type:"choice",q:"Bir labirentte önce kuzeye 2, sonra doğuya 3 adım, ardından güneye 2 adım gidersen başlangıç noktasına göre neredesin?",opts:["2 adım kuzey","3 adım doğu","2 adım güney","Başlangıç noktası"],a:1,why:"Kuzey ve güney hareketleri birbirini götürür. 3 adım doğudasın."},
-  {id:"p12",cat:"arena",level:1,type:"choice",q:"Bir oyunda 2 hamle hakkın var. Önce 4 puan kazandıran, sonra 7 puan kazandıran hamleyi seçersen toplam kaç puan alırsın?",opts:["9","10","11","12"],a:2,why:"4 + 7 = 11 puan."}
+  {
+    "id": "logic-1",
+    "cat": "logic",
+    "level": 1,
+    "type": "choice",
+    "q": "Sayı ve şekil dizisinde sıradaki şekil hangisi?  ● ▲ ● ▲ ● ?",
+    "opts": [
+      "●",
+      "▲",
+      "■",
+      "◆"
+    ],
+    "a": 1,
+    "why": "Daire ve üçgen sırayla tekrar ediyor; sıradaki şekil üçgendir."
+  },
+  {
+    "id": "logic-2",
+    "cat": "logic",
+    "level": 2,
+    "type": "choice",
+    "q": "Bütün LOR'lar MİK'tir. Hangisi kesinlikle doğrudur?",
+    "opts": [
+      "Bütün MİK'ler LOR'ddur",
+      "Bütün LOR'lar MİK'tir",
+      "Hiçbir LOR MİK değildir",
+      "Bazı LOR'lar TAR'dır"
+    ],
+    "a": 1,
+    "why": "Bu bilgi doğrudan ilk cümlede verilmiştir."
+  },
+  {
+    "id": "logic-3",
+    "cat": "logic",
+    "level": 3,
+    "type": "choice",
+    "q": "Bir yarışta Ece, Mert'in önünde; Mert de Can'ın önündedir. En önde kim vardır?",
+    "opts": [
+      "Can",
+      "Mert",
+      "Ece",
+      "Bilinemez"
+    ],
+    "a": 2,
+    "why": "Sıralama Ece, Mert, Can şeklindedir."
+  },
+  {
+    "id": "logic-4",
+    "cat": "logic",
+    "level": 4,
+    "type": "choice",
+    "q": "Bugün salıysa 10 gün sonra hangi gündür?",
+    "opts": [
+      "Perşembe",
+      "Cuma",
+      "Cumartesi",
+      "Pazar"
+    ],
+    "a": 1,
+    "why": "7 gün sonra yine salıdır. 3 gün daha ekleyince cuma olur."
+  },
+  {
+    "id": "logic-5",
+    "cat": "logic",
+    "level": 5,
+    "type": "choice",
+    "q": "Bir kutuda kırmızı, mavi ve sarı toplar var. Gözün kapalıyken kesinlikle aynı renkten iki top almak için en az kaç top çekmelisin?",
+    "opts": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 2,
+    "why": "İlk üç top farklı renklerde olabilir. Dördüncü top mutlaka bu renklerden biriyle eşleşir."
+  },
+  {
+    "id": "numbers-1",
+    "cat": "numbers",
+    "level": 1,
+    "type": "choice",
+    "q": "3 · 8 · 15 · 24 · ? dizisinde sıradaki sayı kaçtır?",
+    "opts": [
+      "32",
+      "35",
+      "36",
+      "40"
+    ],
+    "a": 1,
+    "why": "Farklar 5, 7, 9 ve 11'dir. 24 + 11 = 35."
+  },
+  {
+    "id": "numbers-2",
+    "cat": "numbers",
+    "level": 2,
+    "type": "choice",
+    "q": "Bir sayının 3 katının 4 fazlası 25'tir. Sayı kaçtır?",
+    "opts": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "a": 1,
+    "why": "3x + 4 = 25, buradan x = 7."
+  },
+  {
+    "id": "numbers-3",
+    "cat": "numbers",
+    "level": 3,
+    "type": "choice",
+    "q": "2, 6, 18, 54, ? dizisinde sıradaki sayı kaçtır?",
+    "opts": [
+      "108",
+      "126",
+      "162",
+      "216"
+    ],
+    "a": 2,
+    "why": "Her sayı 3 ile çarpılıyor. 54 × 3 = 162."
+  },
+  {
+    "id": "numbers-4",
+    "cat": "numbers",
+    "level": 4,
+    "type": "choice",
+    "q": "Bir defter 18 TL. 4 defter alan biri 100 TL verirse kaç TL para üstü alır?",
+    "opts": [
+      "18",
+      "28",
+      "32",
+      "38"
+    ],
+    "a": 1,
+    "why": "4 × 18 = 72 TL. 100 - 72 = 28 TL."
+  },
+  {
+    "id": "numbers-5",
+    "cat": "numbers",
+    "level": 5,
+    "type": "choice",
+    "q": "Bir sayının yarısının 6 fazlası 20 ise sayı kaçtır?",
+    "opts": [
+      "24",
+      "26",
+      "28",
+      "32"
+    ],
+    "a": 3,
+    "why": "x/2 + 6 = 20. x/2 = 14, x = 28."
+  },
+  {
+    "id": "strategy-1",
+    "cat": "strategy",
+    "level": 1,
+    "type": "choice",
+    "q": "Kuzeye 2, doğuya 3, güneye 2 adım gidersen başlangıca göre neredesin?",
+    "opts": [
+      "2 adım kuzey",
+      "3 adım doğu",
+      "2 adım güney",
+      "Başlangıç noktası"
+    ],
+    "a": 1,
+    "why": "Kuzey ve güney hareketleri birbirini götürür. 3 adım doğudasın."
+  },
+  {
+    "id": "strategy-2",
+    "cat": "strategy",
+    "level": 2,
+    "type": "choice",
+    "q": "Bir labirentte çıkışa ulaşmak için her kavşakta sağa dönüyorsun. İlk üç dönüşün yönü nedir?",
+    "opts": [
+      "Sağ, sağ, sağ",
+      "Sağ, sol, sağ",
+      "Sol, sağ, sol",
+      "Sol, sol, sağ"
+    ],
+    "a": 0,
+    "why": "Kural her kavşakta sağa dönmektir."
+  },
+  {
+    "id": "strategy-3",
+    "cat": "strategy",
+    "level": 3,
+    "type": "choice",
+    "q": "Bir robot 5 kare ileri, 2 kare geri, sonra 4 kare ileri gidiyor. Başlangıçtan kaç kare uzaktadır?",
+    "opts": [
+      "5",
+      "6",
+      "7",
+      "11"
+    ],
+    "a": 2,
+    "why": "5 - 2 + 4 = 7 kare."
+  },
+  {
+    "id": "strategy-4",
+    "cat": "strategy",
+    "level": 4,
+    "type": "choice",
+    "q": "Bir hazine haritasında önce 3 doğu, 2 kuzey, 3 batı adımı var. Başlangıca göre konumun nedir?",
+    "opts": [
+      "2 kuzey",
+      "2 güney",
+      "3 doğu",
+      "Başlangıç"
+    ],
+    "a": 0,
+    "why": "Doğu ve batı hareketleri birbirini götürür; 2 adım kuzeyde kalırsın."
+  },
+  {
+    "id": "strategy-5",
+    "cat": "strategy",
+    "level": 5,
+    "type": "choice",
+    "q": "Bir işi 3 kişi 6 saatte bitiriyor. Aynı hızla çalışan 6 kişi işi kaç saatte bitirir?",
+    "opts": [
+      "2",
+      "3",
+      "6",
+      "12"
+    ],
+    "a": 1,
+    "why": "Kişi sayısı iki katına çıkarsa süre yarıya iner: 3 saat."
+  },
+  {
+    "id": "codes-1",
+    "cat": "codes",
+    "level": 1,
+    "type": "choice",
+    "q": "Türk alfabesinde her harfi bir sonraki harfe kaydırırsak KEDİ nasıl yazılır?",
+    "opts": [
+      "LFEJ",
+      "LFĞJ",
+      "JDCİ",
+      "MĞFK"
+    ],
+    "a": 0,
+    "why": "K→L, E→F, D→E, İ→J. Sonuç LFEJ."
+  },
+  {
+    "id": "codes-2",
+    "cat": "codes",
+    "level": 2,
+    "type": "choice",
+    "q": "A=1, B=2, C=3 ... kuralına göre 3-1-4 hangi kelimeyi verir?",
+    "opts": [
+      "BAD",
+      "CAD",
+      "DAC",
+      "ABC"
+    ],
+    "a": 1,
+    "why": "3=C, 1=A, 4=D. Kod CAD olur."
+  },
+  {
+    "id": "codes-3",
+    "cat": "codes",
+    "level": 3,
+    "type": "choice",
+    "q": "Bir mesajda her harf 2 harf ileri kaydırılmış. D harfinin asıl hâli nedir?",
+    "opts": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "a": 2,
+    "why": "D'den iki harf geri gidince B değil, alfabede C? Türk alfabesi sıralamasında D'nin iki önceki harfi B'dir."
+  },
+  {
+    "id": "codes-4",
+    "cat": "codes",
+    "level": 4,
+    "type": "choice",
+    "q": "Bir şifre 2, 4, 6, 8 şeklinde ilerliyor. Sıradaki sayı hangisidir?",
+    "opts": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "a": 1,
+    "why": "Dizi ikişer artıyor; sıradaki sayı 10'dur."
+  },
+  {
+    "id": "codes-5",
+    "cat": "codes",
+    "level": 5,
+    "type": "choice",
+    "q": "TERS kelimesinin harfleri tersten yazılırsa ne olur?",
+    "opts": [
+      "SRET",
+      "TRES",
+      "SERT",
+      "REST"
+    ],
+    "a": 0,
+    "why": "Harfleri sondan başa okursak SRET olur."
+  },
+  {
+    "id": "spatial-1",
+    "cat": "spatial",
+    "level": 1,
+    "type": "choice",
+    "q": "Bir küpün kaç yüzü vardır?",
+    "opts": [
+      "4",
+      "6",
+      "8",
+      "12"
+    ],
+    "a": 1,
+    "why": "Küpün 6 kare yüzü vardır."
+  },
+  {
+    "id": "spatial-2",
+    "cat": "spatial",
+    "level": 2,
+    "type": "choice",
+    "q": "Bir küpün kaç ayrıtı vardır?",
+    "opts": [
+      "8",
+      "10",
+      "12",
+      "14"
+    ],
+    "a": 2,
+    "why": "Küpün toplam 12 ayrıtı bulunur."
+  },
+  {
+    "id": "spatial-3",
+    "cat": "spatial",
+    "level": 3,
+    "type": "choice",
+    "q": "Bir kare bir köşegeni boyunca kesilirse kaç üçgen oluşur?",
+    "opts": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "a": 1,
+    "why": "Köşegen kareyi iki üçgene ayırır."
+  },
+  {
+    "id": "spatial-4",
+    "cat": "spatial",
+    "level": 4,
+    "type": "choice",
+    "q": "Bir dikdörtgenin 90 derece döndürülmesi hangi şekli oluşturur?",
+    "opts": [
+      "Şekli değişmez, yalnızca yönü değişir",
+      "Üçgen",
+      "Kare",
+      "Daire"
+    ],
+    "a": 0,
+    "why": "Döndürme şeklin kenarlarını ve açılarını değiştirmez."
+  },
+  {
+    "id": "spatial-5",
+    "cat": "spatial",
+    "level": 5,
+    "type": "choice",
+    "q": "Bir küpün karşılıklı yüzleri birbirine göre nasıldır?",
+    "opts": [
+      "Komşudur",
+      "Birbirine paraleldir",
+      "Birleşiktir",
+      "Eğridir"
+    ],
+    "a": 1,
+    "why": "Karşılıklı yüzler paralel düzlemlerdedir."
+  },
+  {
+    "id": "attention-1",
+    "cat": "attention",
+    "level": 1,
+    "type": "choice",
+    "q": "Hangisi diğerlerinden farklıdır?",
+    "opts": [
+      "Kare",
+      "Dikdörtgen",
+      "Üçgen",
+      "Paralelkenar"
+    ],
+    "a": 2,
+    "why": "Üçgenin 3 kenarı, diğerlerinin 4 kenarı vardır."
+  },
+  {
+    "id": "attention-2",
+    "cat": "attention",
+    "level": 2,
+    "type": "choice",
+    "q": "Aşağıdaki dizide kaç tane ★ vardır? ★ ● ★ ▲ ★ ■ ● ★",
+    "opts": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "a": 1,
+    "why": "Dizide dört yıldız bulunur."
+  },
+  {
+    "id": "attention-3",
+    "cat": "attention",
+    "level": 3,
+    "type": "choice",
+    "q": "Hangi ikili tamamen aynıdır?",
+    "opts": [
+      "AB7K / AB7K",
+      "M2N8 / M2M8",
+      "P4R6 / P4R9",
+      "T5S3 / T5S8"
+    ],
+    "a": 0,
+    "why": "İlk ikilide tüm karakterler aynı sıradadır."
+  },
+  {
+    "id": "attention-4",
+    "cat": "attention",
+    "level": 4,
+    "type": "choice",
+    "q": "Bir tabloda 4 satır ve 3 sütun varsa toplam kaç hücre vardır?",
+    "opts": [
+      "7",
+      "10",
+      "12",
+      "14"
+    ],
+    "a": 2,
+    "why": "4 × 3 = 12 hücre."
+  },
+  {
+    "id": "attention-5",
+    "cat": "attention",
+    "level": 5,
+    "type": "choice",
+    "q": "Şu dizide kaç farklı harf var? A B A C B A D",
+    "opts": [
+      "3",
+      "4",
+      "5",
+      "7"
+    ],
+    "a": 1,
+    "why": "Farklı harfler A, B, C ve D olmak üzere 4 tanedir."
+  },
+  {
+    "id": "problems-1",
+    "cat": "problems",
+    "level": 1,
+    "type": "choice",
+    "q": "Bir çiftlikte tavuk ve tavşanların toplamı 5 hayvan, ayak sayısı 14'tür. Kaç tavşan vardır?",
+    "opts": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "a": 1,
+    "why": "2 tavşan 8, 3 tavuk 6 ayak eder. Toplam 14 ayak."
+  },
+  {
+    "id": "problems-2",
+    "cat": "problems",
+    "level": 2,
+    "type": "choice",
+    "q": "Bir otobüste 12 yolcu var. İlk durakta 5 kişi inip 3 kişi biniyor. Otobüste kaç kişi olur?",
+    "opts": [
+      "8",
+      "10",
+      "12",
+      "14"
+    ],
+    "a": 1,
+    "why": "12 - 5 + 3 = 10."
+  },
+  {
+    "id": "problems-3",
+    "cat": "problems",
+    "level": 3,
+    "type": "choice",
+    "q": "Bir kitap 120 sayfa. İlk gün 35, ikinci gün 28 sayfa okursan kaç sayfa kalır?",
+    "opts": [
+      "47",
+      "57",
+      "63",
+      "67"
+    ],
+    "a": 1,
+    "why": "120 - 35 - 28 = 57 sayfa."
+  },
+  {
+    "id": "problems-4",
+    "cat": "problems",
+    "level": 4,
+    "type": "choice",
+    "q": "Bir bahçeye 4 sıra, her sıraya 7 fidan dikiliyor. 5 fidan kurursa kaç fidan kalır?",
+    "opts": [
+      "21",
+      "23",
+      "25",
+      "28"
+    ],
+    "a": 1,
+    "why": "4 × 7 = 28; 28 - 5 = 23."
+  },
+  {
+    "id": "problems-5",
+    "cat": "problems",
+    "level": 5,
+    "type": "choice",
+    "q": "Zeynep'in 3 kutusunda 8'er kalem var. 7 kalemini arkadaşına verirse kaç kalemi kalır?",
+    "opts": [
+      "15",
+      "17",
+      "19",
+      "21"
+    ],
+    "a": 1,
+    "why": "3 × 8 = 24; 24 - 7 = 17."
+  },
+  {
+    "id": "arena-1",
+    "cat": "arena",
+    "level": 1,
+    "type": "choice",
+    "q": "Bir oyunda 2 hamle hakkın var. 4 puanlık ve 7 puanlık hamleleri seçersen toplam kaç puan alırsın?",
+    "opts": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "a": 2,
+    "why": "4 + 7 = 11 puan."
+  },
+  {
+    "id": "arena-2",
+    "cat": "arena",
+    "level": 2,
+    "type": "choice",
+    "q": "20 puanın var. 8 puanlık bir hamle yapıp 5 puan bonus alırsan kaç puanın olur?",
+    "opts": [
+      "12",
+      "15",
+      "17",
+      "25"
+    ],
+    "a": 2,
+    "why": "20 - 8 + 5 = 17."
+  },
+  {
+    "id": "arena-3",
+    "cat": "arena",
+    "level": 3,
+    "type": "choice",
+    "q": "Bir strateji oyununda 3 canın var. Her yanlış hamle 1 can götürüyor. İki yanlış hamleden sonra kaç canın kalır?",
+    "opts": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "a": 1,
+    "why": "3 - 2 = 1 can."
+  },
+  {
+    "id": "arena-4",
+    "cat": "arena",
+    "level": 4,
+    "type": "choice",
+    "q": "Bir takım 4 turda sırasıyla 5, 8, 3 ve 6 puan alıyor. Toplam puanı kaçtır?",
+    "opts": [
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "a": 2,
+    "why": "5 + 8 + 3 + 6 = 22."
+  },
+  {
+    "id": "arena-5",
+    "cat": "arena",
+    "level": 5,
+    "type": "choice",
+    "q": "Bir oyunda 30 enerji puanın var. Her adım 4 puan harcatıyor. En fazla kaç tam adım atabilirsin?",
+    "opts": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "a": 1,
+    "why": "7 adım 28 puan harcar. 8 adım için 32 puan gerekir."
+  },
+  {
+    "id": "shapes-1",
+    "cat": "shapes",
+    "level": 1,
+    "type": "choice",
+    "q": "Bir karenin bir köşegeni çizildiğinde kaç üçgen oluşur?",
+    "opts": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "a": 1,
+    "why": "Köşegen kareyi iki üçgene ayırır."
+  },
+  {
+    "id": "shapes-2",
+    "cat": "shapes",
+    "level": 2,
+    "type": "choice",
+    "q": "Bir beşgenin kaç kenarı vardır?",
+    "opts": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "a": 1,
+    "why": "Beşgenin 5 kenarı vardır."
+  },
+  {
+    "id": "shapes-3",
+    "cat": "shapes",
+    "level": 3,
+    "type": "choice",
+    "q": "Bir şeklin 6 eşit kenarı ve 6 köşesi varsa bu şeklin adı nedir?",
+    "opts": [
+      "Beşgen",
+      "Altıgen",
+      "Yedigen",
+      "Sekizgen"
+    ],
+    "a": 1,
+    "why": "Altıgenin 6 kenarı ve 6 köşesi vardır."
+  },
+  {
+    "id": "shapes-4",
+    "cat": "shapes",
+    "level": 4,
+    "type": "choice",
+    "q": "Bir dikdörtgenin kısa kenarı 4 cm, uzun kenarı 7 cm. Çevresi kaç cm'dir?",
+    "opts": [
+      "11",
+      "18",
+      "22",
+      "28"
+    ],
+    "a": 2,
+    "why": "Çevre = 2 × (4 + 7) = 22 cm."
+  },
+  {
+    "id": "shapes-5",
+    "cat": "shapes",
+    "level": 5,
+    "type": "choice",
+    "q": "Bir tangram karesinde 7 parça bulunur. Bu parçalardan kaç tanesi üçgendir?",
+    "opts": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "a": 2,
+    "why": "Standart tangramda 5 üçgen, 1 kare ve 1 paralelkenar bulunur."
+  }
 ];
 
 const seed = () => ({
