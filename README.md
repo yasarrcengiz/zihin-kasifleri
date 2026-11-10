@@ -4,7 +4,7 @@
 
 ## İçerik
 - Tek yönetici paneli
-- Öğrenci kodu + 6 haneli PIN ile demo giriş
+- Öğrenci adı soyadı + 6 haneli PIN ile demo giriş
 - 5. sınıf şube yönetimi
 - Öğrenci ekleme ve giriş bilgisi üretme
 - 9 oyun kategorisi
@@ -33,16 +33,14 @@ npm run dev
 
 ## Demo girişleri
 
-Yönetici:
-- Parola: `Zihin2026!`
+Öğretmen:
+- Parola: öğretmenin belirlediği yönetici parolası
 
-Öğrenci:
-- Kod: `ZK5A1001`
+Demo öğrenci:
+- Ad soyad: `Örnek Öğrenci 1`
 - PIN: `123456`
 
-İkinci öğrenci:
-- Kod: `ZK5A1002`
-- PIN: `234567`
+Diğer demo hesaplar için yönetici panelindeki örnek öğrenci kayıtlarına bakın.
 
 ## Önemli: Demo ve canlı sistem farkı
 
