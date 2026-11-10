@@ -89,3 +89,39 @@
 .drag-piece span{display:grid;place-items:center;width:100%;height:100%;color:#fff;font-size:17px;font-weight:900;text-shadow:0 1px 3px #0004}
 .arcade-actions .primary-btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.25)}
 @media(max-width:650px){.level-picker{align-items:flex-start}.level-buttons{gap:5px}.level-buttons button{width:29px;height:29px}.level-difficulty{width:100%;margin-left:0}}
+
+
+/* Category-specific tactile game layouts */
+.category-play-area{display:grid;justify-items:center;gap:15px;padding:18px;background:#fff;border:1px solid #e7ebf4;border-radius:15px}
+.logic-sequence{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.logic-token{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#eeeefe;color:#5c58c9;font-size:25px;font-weight:900}
+.token-1{background:#e3f7f5;color:#159c9d}.token-2{background:#fff0df;color:#db8735}
+.game-drop-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.game-drop-slot{min-width:58px;min-height:54px;padding:8px;border:2px dashed #aaa6ed;border-radius:11px;background:#f5f4ff;color:#625dd0;display:grid;place-items:center;font-size:12px;font-weight:800;cursor:pointer}
+.game-drop-slot.filled-cell{border-style:solid;border-color:#54b58a;background:#eaf8f0;color:#168455}
+.category-play-area .piece-tray{display:flex;min-width:0;min-height:0;flex-wrap:wrap;justify-content:center;gap:9px;padding:12px}
+.category-play-area .drag-piece{background:linear-gradient(145deg,#817bf0,#5e58d2);color:white;font-size:17px}
+.number-target{font-size:42px!important;color:#625fe0;margin:0}
+.cipher-clue{padding:12px 16px;border-radius:10px;background:#fff5df;color:#9b681e;font-weight:800;text-align:center}
+.maze-board{width:min(100%,370px);aspect-ratio:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px auto;padding:10px;background:#e9edf7;border-radius:16px}
+.maze-cell{border:1px solid #dbe1ee;border-radius:9px;background:#fff;color:#5e63d7;font-size:21px;font-weight:900;cursor:pointer;min-width:0;min-height:0}
+.maze-cell.wall{background:#35435f;border-color:#35435f;cursor:not-allowed}
+.maze-cell.path{background:#dff5e9;border:2px solid #52b887;color:#168455}
+.attention-board{display:grid;grid-template-columns:repeat(6,minmax(38px,1fr));gap:8px;max-width:520px;margin:18px auto;padding:12px;background:#edf0f8;border-radius:15px}
+.attention-cell{aspect-ratio:1;border:1px solid #dfe4ef;border-radius:10px;background:white;color:#424e6b;font-size:clamp(17px,3vw,25px);font-weight:900;cursor:pointer}
+.attention-cell.found{background:#e5f8ed;border:2px solid #4db582;color:#168455}
+.balance-play{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:18px auto;max-width:600px}
+.balance-pan{min-height:110px;padding:12px;border-radius:13px;background:#f0f2fa;display:grid;justify-items:center;align-content:center;gap:8px}
+.balance-pan b{font-size:11px;color:#69738b}.balance-pan strong{font-size:24px;color:#625fe0}
+.balance-pan span{display:inline-grid;place-items:center;margin:2px;width:27px;height:27px;border-radius:50%;background:#fff;color:#4d5a76;font-weight:800}
+.balance-beam{font-size:34px}
+.shape-play{display:grid;justify-items:center;gap:14px}
+.shape-target-grid{display:grid;grid-template-columns:repeat(4,48px);gap:5px;padding:10px;background:#e9edf7;border-radius:13px}
+.shape-target{width:48px;height:48px;border-radius:8px;background:#fff;display:grid;place-items:center;color:#a5aec0}
+.shape-target.needed{background:#efedff;border:2px dashed #8a83ed;color:#625fe0;font-weight:900}
+.shape-piece-tray{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.shape-piece{width:43px;height:43px;border:0;border-radius:10px;color:#fff;font-weight:900;font-size:15px;cursor:grab;box-shadow:0 4px 10px #26365b22}
+.piece-color-0{background:#6c63df}.piece-color-1{background:#28aeb8}.piece-color-2{background:#f2a34a}.piece-color-3{background:#e36f9a}.piece-color-4{background:#55ad83}.piece-color-5{background:#5576b9}
+.shape-drop-row{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.shape-drop-row .game-drop-slot{min-width:36px;min-height:34px;padding:4px;font-size:10px}
+@media(max-width:650px){.attention-board{grid-template-columns:repeat(5,minmax(38px,1fr));gap:6px;padding:8px}.balance-play{gap:5px}.balance-pan{padding:7px;min-height:95px}.balance-beam{font-size:25px}.shape-target-grid{grid-template-columns:repeat(4,42px)}.shape-target{width:42px;height:42px}.game-drop-slot{min-width:48px;min-height:48px}}
