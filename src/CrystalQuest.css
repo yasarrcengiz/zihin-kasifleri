@@ -35,3 +35,38 @@
 /* Keep the result/failure/victory screen in the document flow when gameplay unmounts. */
 .cq-shell-outcome{min-height:620px}
 @media(max-width:760px){.cq-shell-outcome{min-height:600px}}
+
+/* Crystal Quest natural palette, consistent with the main platform. */
+.crystal-launch{border-color:#8ea47c;background:radial-gradient(circle at 90% 0%,#a9bc8740,transparent 32%),linear-gradient(110deg,#172b20,#31563a 72%,#526c48);box-shadow:0 16px 36px #203b2b25}
+.crystal-launch-icon{background:linear-gradient(135deg,#527f5b,#a0b47a);box-shadow:0 8px 24px #71966a55}
+.crystal-launch small,.crystal-launch strong{color:#d0dfb6}
+.crystal-launch i{color:#e0e8d7}
+.cq-shell{background:#101c16;color:#f2f1e8;box-shadow:0 22px 60px #1b2b1d38}
+.cq-top{background:#17271d;border-color:#ffffff18}
+.cq-brand{color:#f2f1e8}.cq-brand span{color:#c0d39c}.cq-brand i{color:#9eae92}
+.cq-top-right{color:#aab8a2}.cq-top-right button,.cq-bottom button{border-color:#ffffff28;background:#ffffff0a;color:#e0e7d8}
+.cq-kicker,.cq-menu small,.cq-gamebar small,.cq-modal>small{color:#c1d49d}
+.cq-hero h1 em{color:#c2d6a1}.cq-hero p{color:#c1cabb}
+.cq-primary{background:linear-gradient(110deg,#8da66c,#c0c98d);color:#17251a;box-shadow:0 8px 24px #9eb47735}
+.cq-secondary{background:#ffffff0c;border-color:#ffffff28;color:#e5e8dc}
+.cq-hero-meta{color:#a4b19b}
+.cq-art{background:radial-gradient(ellipse,#59764c66,transparent 62%)}
+.cq-orbit{border-color:#c2d69b55}.orbit-b{border-color:#b58d694d}
+.cq-crystal-art{color:#c4d69d;text-shadow:0 0 22px #a5bf7d,0 0 80px #7f9b5e99}
+.cq-art-caption{color:#9aa88f}.cq-art-caption b{color:#c7d9a4}
+.cq-section-head small,.cq-section-head>span{color:#a4b19b}
+.cq-level-grid button{border-color:#ffffff1c;background:linear-gradient(145deg,#263d2b,#17271d);color:#f0f1e8}
+.cq-level-grid button:hover:not(:disabled),.cq-level-grid button.selected{border-color:#b8cc91;background:linear-gradient(145deg,#3a5639,#253b2a)}
+.cq-level-grid button small{color:#aab89e}.cq-level-grid button span{color:#c4d69d}
+.cq-controls{border-color:#ffffff20;background:#ffffff08;color:#c2cbbb}
+.cq-controls b,.cq-footer-cards b{color:#c5d69e}
+.cq-footer-cards div{border-color:#ffffff24}.cq-footer-cards span{color:#a0ad96}
+.cq-canvas{border-color:#ffffff24;background:radial-gradient(ellipse,#456344,#17271e 68%)}
+.cq-loading{color:#d0dfa9}
+.cq-gamehint{color:#c1cbbb}.cq-gamehint>span:first-child{color:#c5d69e}
+.cq-controls-inline{color:#91a18c}
+.cq-overlay{background:#0b140fd9}
+.cq-modal{border-color:#ffffff30;background:linear-gradient(145deg,#304b34,#17271e)}
+.cq-modal-mark{background:#c3d69d20;color:#c9dda5}.cq-modal p{color:#d0d8ca}
+.cq-bottom{border-color:#ffffff20;color:#9aa990}
+.cq-bottom select{border-color:#ffffff2c;background:#263b2a;color:#eef0e5}
