@@ -76,3 +76,16 @@
 .cube-face-preview{display:flex;gap:7px;margin:4px 0}
 .cube-face-preview span{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 1px 2px #ffffff77}
 @media(max-width:650px){.drag-puzzle-layout{grid-template-columns:1fr;gap:22px}.drag-board{grid-template-columns:repeat(4,48px)}.drag-cell{width:48px;height:48px}.piece-tray{grid-template-columns:repeat(3,54px);min-width:200px}.drag-piece{width:50px;height:50px}}
+
+
+/* 20-stage progressive challenge selector */
+.level-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:13px 15px;border:1px solid #e8ebf5;border-radius:14px;background:#fff}
+.level-picker>b{font-size:10px;letter-spacing:1px;color:#7b849a}
+.level-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.level-buttons button{width:31px;height:31px;border:1px solid #dfe4ef;border-radius:8px;background:#f8f9fd;color:#5f6a82;font-size:11px;font-weight:800;cursor:pointer}
+.level-buttons button.active{background:#625fe0;border-color:#625fe0;color:white;box-shadow:0 3px 9px #625fe033}
+.level-difficulty{margin-left:auto;font-size:11px;font-weight:800;color:#625fe0}
+.drag-cell.target-cell span{width:25px;height:25px;border-radius:7px;background:#b7b2f4;opacity:1;display:grid;place-items:center;color:#4f49b8;font-size:11px;font-weight:900}
+.drag-piece span{display:grid;place-items:center;width:100%;height:100%;color:#fff;font-size:17px;font-weight:900;text-shadow:0 1px 3px #0004}
+.arcade-actions .primary-btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.25)}
+@media(max-width:650px){.level-picker{align-items:flex-start}.level-buttons{gap:5px}.level-buttons button{width:29px;height:29px}.level-difficulty{width:100%;margin-left:0}}
