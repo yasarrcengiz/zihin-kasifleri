@@ -45,12 +45,12 @@ function tone(enabled,freq=660,duration=.12){
  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),gain=c.createGain();o.type="sine";o.frequency.value=freq;gain.gain.setValueAtTime(.07,c.currentTime);gain.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.connect(gain);gain.connect(c.destination);o.start();o.stop(c.currentTime+duration);o.onended=()=>c.close()}catch{}
 }
 export default function CrystalQuest({onExit,studentName="Kaşif"}){
- const mount=useRef(null),engine=useRef(null),keys=useRef({}),progressRef=useRef(null),pausedRef=useRef(false);
+ const mount=useRef(null),engine=useRef(null),keys=useRef({}),progressRef=useRef(null),pausedRef=useRef(false),crystalRef=useRef(0);
  const [save,setSave]=useState(()=>{try{return JSON.parse(localStorage.getItem(SAVE_KEY))||{unlocked:1,completed:[],best:{},totalCrystals:0}}catch{return {unlocked:1,completed:[],best:{},totalCrystals:0}}});
  const [level,setLevel]=useState(1),[screen,setScreen]=useState("menu"),[hud,setHud]=useState({crystals:0,required:3,lives:3,time:0}),[sound,setSound]=useState(true),[quality,setQuality]=useState("high"),[showControls,setShowControls]=useState(false),[message,setMessage]=useState("Kristalleri topla, çıkış kapısını aç!"),[final,setFinal]=useState(false),[paused,setPaused]=useState(false);
  progressRef.current={sound,level};pausedRef.current=paused;pausedRef.current=paused;
  useEffect(()=>{localStorage.setItem(SAVE_KEY,JSON.stringify(save))},[save]);
- const startLevel=(num)=>{setLevel(num);setHud({crystals:0,required:LEVELS[num-1].crystals,lives:Math.max(2,4-Math.floor((num-1)/7)),time:0});keys.current={};setPaused(false);setScreen("game");setMessage("Kristalleri topla, çıkış kapısını aç!");setFinal(false)};
+ const startLevel=(num)=>{setLevel(num);crystalRef.current=0;setHud({crystals:0,required:LEVELS[num-1].crystals,lives:Math.max(2,4-Math.floor((num-1)/7)),time:0});keys.current={};setPaused(false);setScreen("game");setMessage("Kristalleri topla, çıkış kapısını aç!");setFinal(false)};
  useEffect(()=>{
   if(screen!=="game"||!mount.current)return;
   const levelData=LEVELS[level-1],theme=THEMES[levelData.biome],{grid,route}=makeGrid(levelData),n=grid.length;
@@ -91,7 +91,7 @@ export default function CrystalQuest({onExit,studentName="Kaşif"}){
   const playSound=f=>tone(progressRef.current.sound,f);
   const updateHud=()=>setHud({crystals:crystalCount,required:levelData.crystals,lives,time:elapsed});
   const complete=()=>{if(won)return;won=true;active=false;playSound(880);burst(11,1,11);setMessage("Kapı açıldı! Yeni bölge keşfedildi.");setSave(old=>{const done=[...new Set([...old.completed,level])];return {...old,completed:done,unlocked:Math.max(old.unlocked,Math.min(20,level+1)),totalCrystals:old.totalCrystals+crystalCount,best:{...old.best,[level]:Math.min(old.best[level]||9999,Math.floor(elapsed))}}});setScreen("result");};
-  const onKeyDown=e=>{const target=e.target;if(target&&(/INPUT|TEXTAREA|SELECT/.test(target.tagName)||target.isContentEditable))return;const k=e.key.toLowerCase();if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k)||e.code==="Space")e.preventDefault();keys.current[k]=true;keys.current[e.code.toLowerCase()]=true;if(k==="escape"){keys.current={};setPaused(true)}if(k==="e"&&crystalCount>=levelData.crystals)complete()};
+  const onKeyDown=e=>{const target=e.target;if(target&&(/INPUT|TEXTAREA|SELECT/.test(target.tagName)||target.isContentEditable))return;const k=e.key.toLowerCase();if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k)||e.code==="Space")e.preventDefault();keys.current[k]=true;keys.current[e.code.toLowerCase()]=true;if(k==="escape"){keys.current={};setPaused(true)}if(k==="e"&&crystalRef.current>=levelData.crystals)complete()};
   const onKeyUp=e=>{keys.current[e.key.toLowerCase()]=false;keys.current[e.code.toLowerCase()]=false};
   const clearKeys=()=>{keys.current={}};
   window.addEventListener("keydown",onKeyDown,{passive:false});window.addEventListener("keyup",onKeyUp);window.addEventListener("blur",clearKeys);document.addEventListener("visibilitychange",clearKeys);
@@ -104,7 +104,7 @@ export default function CrystalQuest({onExit,studentName="Kaşif"}){
    if((k[" "]||k.space)&&pos.y<=.015&&pos.vy<=0)pos.vy=7.1;
    pos.vy-=17*dt;pos.y=Math.max(0,pos.y+pos.vy*dt);if(pos.y===0)pos.vy=0;
    avatar.position.set(pos.x,pos.y,pos.z);body.rotation.z=Math.sin(now*.012)*.04*(dx||dz?1:0);ring.rotation.z+=dt*.8;
-   crystals.forEach(c=>{if(!c.got){c.group.rotation.y+=dt*1.4;c.group.position.y=.75+Math.sin(now*.002+c.x)*.12;if(Math.hypot(pos.x-c.x,pos.z-c.z)<.68&&pos.y<1.2){c.got=true;crystalCount++;scene.remove(c.group);burst(c.x,.8,c.z);playSound(740);setMessage("Kristal bulundu! "+crystalCount+"/"+levelData.crystals);updateHud()}}});
+   crystals.forEach(c=>{if(!c.got){c.group.rotation.y+=dt*1.4;c.group.position.y=.75+Math.sin(now*.002+c.x)*.12;if(Math.hypot(pos.x-c.x,pos.z-c.z)<.68&&pos.y<1.2){c.got=true;crystalCount++;crystalRef.current=crystalCount;scene.remove(c.group);burst(c.x,.8,c.z);playSound(740);setMessage("Kristal bulundu! "+crystalCount+"/"+levelData.crystals);updateHud()}}});
    hazards.forEach(h=>{h.mesh.position.x=h.baseX+Math.sin(now*.001*h.speed+h.phase)*(.78+level*.012);h.mesh.position.z=h.baseZ+Math.cos(now*.001*h.speed+h.phase)*(.78+level*.012);h.mesh.rotation.x+=dt*1.7;h.mesh.rotation.y+=dt*2.1;if(invuln<=0&&Math.hypot(pos.x-h.mesh.position.x,pos.z-h.mesh.position.z)<.62&&pos.y<.7){lives--;invuln=1.5;pos.x=1;pos.z=1;pos.y=0;pos.vy=0;playSound(180);setMessage(lives?"Enerji küresine çarptın. Başlangıca döndün.":"Enerjin bitti. Bölümü yeniden deneyebilirsin.");if(lives<=0){active=false;setScreen("failed")}updateHud()}});
    invuln=Math.max(0,invuln-dt);avatar.visible=invuln<=0||Math.floor(now/100)%2===0;
    portal.rotation.y+=dt*.6;portalRing.rotation.z=Math.sin(now*.001)*.08;portal.scale.setScalar(crystalCount>=levelData.crystals?1.12:1);
