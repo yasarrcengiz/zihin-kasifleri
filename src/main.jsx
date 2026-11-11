@@ -9,6 +9,7 @@ import {
 import "./style.css";
 import NumbersMystery from "./NumbersMystery.jsx";
 import CrystalQuest from "./CrystalQuest.jsx";
+import PuzzleStudio,{STUDIO_IDS} from "./PuzzleStudio.jsx";
 
 const STORE = "zk-mvp-v1";
 const categories = [
@@ -783,7 +784,7 @@ function ShapeDetective({studentName="Kaşif",onComplete}){
   const count=Math.min(4+Math.floor((level-1)/3),8);
   const targets=useMemo(()=>Array.from({length:count},(_,i)=>({id:i,shape:shapes[(i*2+Math.floor(level/2))%shapes.length],rotation:((i*90+level*45)%360),flip:((i+level)%4===0)})),[level,count]);
   const shuffle=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=(i*17+level*13)% (i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-  useEffect(()=>{const scrambled=targets.map(t=>({...t,rotation:(t.rotation+90*((t.id+level)%4))%360,flip:!t.flip})).map((p,i)=>({...p,id:i,home:i}));setPieces(shuffle(scrambled));setPlaced({});setSelected(null);setMoves(0);setSeconds(0);setWon(false);setNotice("Kristal parçalarını hedef yuvalara yerleştir. Her parçayı döndürmen gerekebilir.");},[level]);
+  useEffect(()=>{setPieces(shuffle(targets.map(t=>({...t,rotation:(t.rotation+90*((t.id+level)%4))%360,flip:!t.flip})).map((p,i)=>({...p,id:i,home:i}))));setPlaced({});setSelected(null);setMoves(0);setSeconds(0);setWon(false);setNotice("Kristal parçalarını hedef yuvalara yerleştir. Her parçayı döndürmen gerekebilir.");},[level]);
   useEffect(()=>{if(won)return;const t=setInterval(()=>setSeconds(v=>v+1),1000);return()=>clearInterval(t)},[won,level]);
   const rotate=()=>{if(selected===null)return;setPieces(old=>old.map(p=>p.id===selected?{...p,rotation:(p.rotation+45)%360}:p));setMoves(v=>v+1)};
   const flip=()=>{if(selected===null)return;setPieces(old=>old.map(p=>p.id===selected?{...p,flip:!p.flip}:p));setMoves(v=>v+1)};
@@ -805,6 +806,7 @@ function ShapeDetective({studentName="Kaşif",onComplete}){
 function CategoryArcade({category,studentName="Kaşif",onComplete}){
   if(category.id==="shapes") return <ShapeDetective studentName={studentName} onComplete={onComplete}/>;
   if(category.id==="numbers") return <NumbersMystery studentName={studentName} onComplete={onComplete}/>;
+  if(STUDIO_IDS.includes(category.id)) return <PuzzleStudio key={category.id} category={category} studentName={studentName} onComplete={onComplete}/>;
   return <CategoryArcadeClassic category={category} studentName={studentName} onComplete={onComplete}/>;
 }
 function CategoryArcadeClassic({category,studentName="Kaşif",onComplete}){
