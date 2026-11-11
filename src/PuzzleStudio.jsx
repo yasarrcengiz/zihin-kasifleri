@@ -192,18 +192,18 @@ export const STUDIO_IDS=Object.keys(GAMES);
 /* ---------- oyun kabuğu ---------- */
 function Play({G,cat,level,onExit,onFinish,onNext}){
   const rounds=G.rounds(level),base=useRef(Math.floor(Math.random()*1e6)).current;
-  const [i,setI]=useState(0),[att,setAtt]=useState(0),[hearts,setHearts]=useState(3),[hint,setHint]=useState(false),[hints,setHints]=useState(0),[fb,setFb]=useState(null),[t,setT]=useState(0),[end,setEnd]=useState(null),[score,setScore]=useState(0),[toast,setToast]=useState("");
+  const [i,setI]=useState(0),[att,setAtt]=useState(0),[hearts,setHearts]=useState(3),[hint,setHint]=useState(false),[hints,setHints]=useState(0),[fb,setFb]=useState(null),[t,setT]=useState(0),[end,setEnd]=useState(null),[score,setScore]=useState(0),[crystals,setCrystals]=useState(0),[toast,setToast]=useState("");
   const ch=useMemo(()=>G.make(level,rng(base+level*7919+i*104729+att*1299709)),[i,att]);
   const stars=hearts>=3&&hints===0?3:hearts>=2?2:1,xp=Math.max(20,40+level*5+hearts*15-hints*10);
   useEffect(()=>{if(end)return;const id=setInterval(()=>setT(x=>x+1),1000);return()=>clearInterval(id)},[end]);
   useEffect(()=>{if(hearts<=0&&!end)setEnd("fail")},[hearts,end]);
   useEffect(()=>{if(end==="win")onFinish(level,stars)},[end]);
   useEffect(()=>{if(!toast)return;const id=setTimeout(()=>setToast(""),2800);return()=>clearTimeout(id)},[toast]);
-  const onSolve=why=>{if(fb)return;setScore(s=>s+100+hearts*10);setFb(why||ch.why||"Doğru!")};
+  const onSolve=why=>{if(fb)return;setScore(s=>s+100+hearts*10);setCrystals(c=>c+1);setFb(why||ch.why||"Doğru!")};
   const onWrong=(regen,msg)=>{setHearts(h=>h-1);if(msg)setToast(msg);if(regen){setAtt(a=>a+1);setHint(false)}};
   const next=()=>{if(i+1>=rounds)setEnd("win");else{setI(i+1);setFb(null);setHint(false)}};
   return <div className="ps-play">
-    <div className="ps-hud"><button className="ps-ghost" onClick={onExit}>← Harita</button><div className="ps-hud-mid"><small>{tier(level)} · GÖREV {String(level).padStart(2,"0")}</small><b>Tur {Math.min(i+1,rounds)} / {rounds}</b></div><span className="ps-hearts" aria-label={hearts+" can"}>{[0,1,2].map(k=><i key={k} className={k<hearts?"":"lost"}>♥</i>)}</span><span className="ps-chip">◷ {fmt(t)}</span><span className="ps-chip">✦ {score}</span></div>
+    <div className="ps-hud"><button className="ps-ghost" onClick={onExit}>← Harita</button><div className="ps-hud-mid"><small>{tier(level)} · GÖREV {String(level).padStart(2,"0")}</small><b>Tur {Math.min(i+1,rounds)} / {rounds}</b></div><span className="ps-hearts" aria-label={hearts+" can"}>{[0,1,2].map(k=><i key={k} className={k<hearts?"":"lost"}>♥</i>)}</span><span className="ps-chip">◷ {fmt(t)}</span><span className="ps-chip">✦ {score}</span><span className="ps-chip">◇ {crystals} kristal</span></div>
     <div className="ps-bar"><u style={{width:(i+(fb?1:0))/rounds*100+"%"}}/></div>
     <p className="ps-how">{G.how}</p>
     {toast&&<div className="ps-toast">{toast}</div>}
@@ -211,7 +211,7 @@ function Play({G,cat,level,onExit,onFinish,onNext}){
     {fb?<div className="ps-fb"><b>✓ Harika!</b><p>{fb}</p><button className="ps-btn" onClick={next}>{i+1>=rounds?"Görevi tamamla":"Sonraki tur →"}</button></div>
       :<div className="ps-foot"><button className="ps-ghost" onClick={()=>{if(!hint)setHints(h=>h+1);setHint(v=>!v)}}>✦ {hint?"İpucunu gizle":"İpucu al"}</button>{hint&&<div className="ps-hint">{ch.hint}</div>}</div>}
     {end&&<div className="ps-over"><div className="ps-modal">
-      {end==="win"?<><small>GÖREV TAMAMLANDI</small><h3>{["","Güzel iş!","Harika!","Kusursuz!"][stars]}</h3><div className="ps-stars">{[1,2,3].map(k=><span key={k} className={k<=stars?"on":""}>★</span>)}</div><p>+{xp} XP · {fmt(t)} · {score} puan{hints?` · ${hints} ipucu`:""}</p><div className="ps-acts">{level<20&&<button className="ps-btn" onClick={()=>onNext(false)}>Sonraki görev →</button>}<button className="ps-ghost" onClick={()=>onNext(true)}>Tekrar oyna</button><button className="ps-ghost" onClick={onExit}>Harita</button></div></>
+      {end==="win"?<><small>GÖREV TAMAMLANDI</small><h3>{["","Güzel iş!","Harika!","Kusursuz!"][stars]}</h3><div className="ps-stars">{[1,2,3].map(k=><span key={k} className={k<=stars?"on":""}>★</span>)}</div><p>+{xp} XP · {crystals} kristal · {fmt(t)} · {score} puan{hints?` · ${hints} ipucu`:""}</p><div className="ps-acts">{level<20&&<button className="ps-btn" onClick={()=>onNext(false)}>Sonraki görev →</button>}<button className="ps-ghost" onClick={()=>onNext(true)}>Tekrar oyna</button><button className="ps-ghost" onClick={onExit}>Harita</button></div></>
       :<><small>CANLARIN BİTTİ</small><h3>Bir daha dene!</h3><p>Hata yapmak öğrenmenin parçası. İpuçlarını kullanarak yeniden başlayabilirsin.</p><div className="ps-acts"><button className="ps-btn" onClick={()=>onNext(true)}>Yeniden dene</button><button className="ps-ghost" onClick={onExit}>Harita</button></div></>}
     </div></div>}
   </div>;
