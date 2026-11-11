@@ -6,7 +6,7 @@ const SAVE_KEY="zk-crystal-quest-v1";
 const LEVELS=Array.from({length:20},(_,i)=>({
   id:i+1,name:["Kristal Ormanı","Unutulmuş Tapınak","Rüzgâr Geçidi","Lav Bahçeleri","Ay Işığı Kulesi","Mekanik Liman","Buz Labirenti","Gölgeler Vadisi","Yankı Mağaraları","Gökyüzü Köprüsü","Saat Ustası","Kayıp Rasathane","Zehirli Bataklık","Ayna Sarayı","Fırtına Kalesi","Kızıl Kanyon","Donmuş Çekirdek","Yıldız Geçidi","Son Muhafız","Zihin Kulesi"][i],
   biome:["forest","temple","wind","lava","moon","factory","ice","shadow","cave","sky"][i%10],
-  difficulty:1+Math.floor(i/4),crystals:Math.min(5,3+Math.floor(i/5)),hazards:Math.min(7,1+Math.floor(i/3)),seed:913+i*47
+  difficulty:1+Math.floor(i/3),crystals:Math.min(7,3+Math.floor(i/3)),hazards:Math.min(10,2+Math.floor(i/2)),seed:913+i*47
 }));
 const THEMES={
  forest:{sky:"#101b32",fog:"#182c3b",floor:"#263e45",tile:"#365b58",wall:"#29444b",accent:"#67f0c0",light:0x83e8bd},
@@ -30,7 +30,7 @@ function makeGrid(level){
  const safe=new Set(route.map(([a,b])=>a+","+b));
  for(let zz=1;zz<12;zz++)for(let xx=1;xx<12;xx++){
    const v=(xx*37+zz*71+seed*13+xx*zz*11)%17;
-   if(!safe.has(xx+","+zz)&&v<(3+level.difficulty))g[zz][xx]=1;
+   if(!safe.has(xx+","+zz)&&v<(3+level.difficulty*1.15))g[zz][xx]=1;
  }
  // Side branches and level-specific barrier patterns.
  const barriers=[];
@@ -82,29 +82,30 @@ export default function CrystalQuest({onExit,studentName="Kaşif"}){
   const crystals=crystalPositions.map(([x,z],i)=>{const group=new THREE.Group();const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.32,0),crystalMat);gem.rotation.y=Math.PI/4;gem.castShadow=true;group.add(gem);const halo=new THREE.Mesh(new THREE.TorusGeometry(.42,.018,6,24),new THREE.MeshBasicMaterial({color:theme.accent,transparent:true,opacity:.55}));halo.rotation.x=Math.PI/2;group.add(halo);group.position.set(x,.75,z);scene.add(group);return {group,x,z,got:false}});
   const exitMat=new THREE.MeshStandardMaterial({color:theme.accent,emissive:theme.light,emissiveIntensity:.7,metalness:.4,roughness:.22});
   const portal=new THREE.Group();const portalRing=new THREE.Mesh(new THREE.TorusGeometry(.72,.11,12,40),exitMat);portalRing.position.y=1.1;portal.add(portalRing);const portalCore=new THREE.Mesh(new THREE.CircleGeometry(.58,32),new THREE.MeshBasicMaterial({color:theme.light,transparent:true,opacity:.2,side:THREE.DoubleSide}));portalCore.position.y=1.1;portal.add(portalCore);portal.position.set(11,0,11);scene.add(portal);
-  const hazards=Array.from({length:levelData.hazards},(_,i)=>{const h=new THREE.Mesh(new THREE.IcosahedronGeometry(.36,1),new THREE.MeshStandardMaterial({color:0xff647c,emissive:0x9d233c,emissiveIntensity:.8}));const pos=route[Math.min(route.length-3,2+i*2)];h.position.set(pos[0],.48,pos[1]);h.castShadow=true;scene.add(h);return {mesh:h,baseX:pos[0],baseZ:pos[1],phase:i*1.7,speed:.65+level*.035,radius:.35}}).filter((h)=>h.baseX!==1||h.baseZ!==1);
+  const hazards=Array.from({length:levelData.hazards},(_,i)=>{const h=new THREE.Mesh(new THREE.IcosahedronGeometry(.36,1),new THREE.MeshStandardMaterial({color:0xff647c,emissive:0x9d233c,emissiveIntensity:.8}));const pos=route[Math.min(route.length-3,2+i*2)];h.position.set(pos[0],.48,pos[1]);h.castShadow=true;scene.add(h);return {mesh:h,baseX:pos[0],baseZ:pos[1],phase:i*1.7,speed:.9+level*.07,radius:.42}}).filter((h)=>h.baseX!==1||h.baseZ!==1);
   const particles=[];const particleMat=new THREE.MeshBasicMaterial({color:theme.accent,transparent:true,opacity:.85});
-  let pos={x:1,z:1,y:0,vy:0},yaw=0,crystalCount=0,lives=3,elapsed=0,elapsedCarry=0,last=performance.now(),active=true,won=false,invuln=0;
+  let pos={x:1,z:1,y:0,vy:0},yaw=0,crystalCount=0,lives:Math.max(2,4-Math.floor((level-1)/7)),elapsed=0,elapsedCarry=0,last=performance.now(),active=true,won=false,invuln=0;
   const clockEl=()=>String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(Math.floor(elapsed%60)).padStart(2,"0");
   const blocked=(x,z)=>{const gx=Math.round(x),gz=Math.round(z);return gx<0||gz<0||gx>=n||gz>=n||grid[gz][gx]===1};
   const burst=(x,y,z)=>{for(let i=0;i<12;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.045,6,6),particleMat);m.position.set(x,y,z);scene.add(m);particles.push({mesh:m,life:1,v:new THREE.Vector3((Math.random()-.5)*2,Math.random()*2,(Math.random()-.5)*2)})}};
   const playSound=f=>tone(progressRef.current.sound,f);
   const updateHud=()=>setHud({crystals:crystalCount,required:levelData.crystals,lives,time:elapsed});
   const complete=()=>{if(won)return;won=true;active=false;playSound(880);burst(11,1,11);setMessage("Kapı açıldı! Yeni bölge keşfedildi.");setSave(old=>{const done=[...new Set([...old.completed,level])];return {...old,completed:done,unlocked:Math.max(old.unlocked,Math.min(20,level+1)),totalCrystals:old.totalCrystals+crystalCount,best:{...old.best,[level]:Math.min(old.best[level]||9999,Math.floor(elapsed))}}});setScreen("result");};
-  const onKeyDown=e=>{const k=e.key.toLowerCase();if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();keys.current[k]=true;if(k==="escape"){setPaused(true)}if(k==="e"&&crystalCount>=levelData.crystals)complete()};
-  const onKeyUp=e=>{keys.current[e.key.toLowerCase()]=false};
-  window.addEventListener("keydown",onKeyDown);window.addEventListener("keyup",onKeyUp);
+  const onKeyDown=e=>{const target=e.target;if(target&&(/INPUT|TEXTAREA|SELECT/.test(target.tagName)||target.isContentEditable))return;const k=e.key.toLowerCase();if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k)||e.code==="Space")e.preventDefault();keys.current[k]=true;keys.current[e.code.toLowerCase()]=true;if(k==="escape"){keys.current={};setPaused(true)}if(k==="e"&&crystalCount>=levelData.crystals)complete()};
+  const onKeyUp=e=>{keys.current[e.key.toLowerCase()]=false;keys.current[e.code.toLowerCase()]=false};
+  const clearKeys=()=>{keys.current={}};
+  window.addEventListener("keydown",onKeyDown,{passive:false});window.addEventListener("keyup",onKeyUp);window.addEventListener("blur",clearKeys);document.addEventListener("visibilitychange",clearKeys);
   const resize=()=>{if(!mount.current)return;const w=mount.current.clientWidth,h=mount.current.clientHeight;camera.aspect=w/Math.max(h,1);camera.updateProjectionMatrix();renderer.setSize(w,h)};const ro=new ResizeObserver(resize);ro.observe(mount.current);resize();
   const animate=now=>{
    if(!active)return;const dt=Math.min((now-last)/1000,.04);last=now;if(pausedRef.current){renderer.render(scene,camera);engine.current=requestAnimationFrame(animate);return}elapsed+=dt;
-   const k=keys.current,speed=4.1+level*.045;let dx=0,dz=0;if(k.w||k.arrowup)dz-=1;if(k.s||k.arrowdown)dz+=1;if(k.a||k.arrowleft)dx-=1;if(k.d||k.arrowright)dx+=1;
+   const k=keys.current,speed=(4.25+level*.055)*(k.shift?1.48:1);let dx=0,dz=0;if(k.w||k.arrowup)dz-=1;if(k.s||k.arrowdown)dz+=1;if(k.a||k.arrowleft)dx-=1;if(k.d||k.arrowright)dx+=1;
    const mag=Math.hypot(dx,dz)||1;dx=dx/mag*speed*dt;dz=dz/mag*speed*dt;
    if(dx||dz){const nx=pos.x+dx,nz=pos.z+dz;if(!blocked(nx,pos.z))pos.x=nx;if(!blocked(pos.x,nz))pos.z=nz;yaw=Math.atan2(dx,dz);avatar.rotation.y=yaw}
-   if((k[" "]||k.w)&&pos.y<=.01&&k[" "])pos.vy=6.4;
+   if((k[" "]||k.space)&&pos.y<=.015&&pos.vy<=0)pos.vy=7.1;
    pos.vy-=17*dt;pos.y=Math.max(0,pos.y+pos.vy*dt);if(pos.y===0)pos.vy=0;
    avatar.position.set(pos.x,pos.y,pos.z);body.rotation.z=Math.sin(now*.012)*.04*(dx||dz?1:0);ring.rotation.z+=dt*.8;
    crystals.forEach(c=>{if(!c.got){c.group.rotation.y+=dt*1.4;c.group.position.y=.75+Math.sin(now*.002+c.x)*.12;if(Math.hypot(pos.x-c.x,pos.z-c.z)<.68&&pos.y<1.2){c.got=true;crystalCount++;scene.remove(c.group);burst(c.x,.8,c.z);playSound(740);setMessage("Kristal bulundu! "+crystalCount+"/"+levelData.crystals);updateHud()}}});
-   hazards.forEach(h=>{h.mesh.position.x=h.baseX+Math.sin(now*.001*h.speed+h.phase)*.72;h.mesh.position.z=h.baseZ+Math.cos(now*.001*h.speed+h.phase)*.72;h.mesh.rotation.x+=dt*1.7;h.mesh.rotation.y+=dt*2.1;if(invuln<=0&&Math.hypot(pos.x-h.mesh.position.x,pos.z-h.mesh.position.z)<.62&&pos.y<.7){lives--;invuln=1.5;pos.x=1;pos.z=1;pos.y=0;pos.vy=0;playSound(180);setMessage(lives?"Enerji küresine çarptın. Başlangıca döndün.":"Enerjin bitti. Bölümü yeniden deneyebilirsin.");if(lives<=0){active=false;setScreen("failed")}updateHud()}});
+   hazards.forEach(h=>{h.mesh.position.x=h.baseX+Math.sin(now*.001*h.speed+h.phase)*(.78+level*.012);h.mesh.position.z=h.baseZ+Math.cos(now*.001*h.speed+h.phase)*(.78+level*.012);h.mesh.rotation.x+=dt*1.7;h.mesh.rotation.y+=dt*2.1;if(invuln<=0&&Math.hypot(pos.x-h.mesh.position.x,pos.z-h.mesh.position.z)<.62&&pos.y<.7){lives--;invuln=1.5;pos.x=1;pos.z=1;pos.y=0;pos.vy=0;playSound(180);setMessage(lives?"Enerji küresine çarptın. Başlangıca döndün.":"Enerjin bitti. Bölümü yeniden deneyebilirsin.");if(lives<=0){active=false;setScreen("failed")}updateHud()}});
    invuln=Math.max(0,invuln-dt);avatar.visible=invuln<=0||Math.floor(now/100)%2===0;
    portal.rotation.y+=dt*.6;portalRing.rotation.z=Math.sin(now*.001)*.08;portal.scale.setScalar(crystalCount>=levelData.crystals?1.12:1);
    if(crystalCount>=levelData.crystals&&Math.hypot(pos.x-11,pos.z-11)<.9&&pos.y<1.1)complete();
@@ -113,7 +114,7 @@ export default function CrystalQuest({onExit,studentName="Kaşif"}){
    renderer.render(scene,camera);if(Math.floor(elapsed*4)!==Math.floor((elapsed-dt)*4))updateHud();engine.current=requestAnimationFrame(animate);
   };
   engine.current=requestAnimationFrame(animate);
-  return ()=>{active=false;cancelAnimationFrame(engine.current);window.removeEventListener("keydown",onKeyDown);window.removeEventListener("keyup",onKeyUp);ro.disconnect();renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}});if(mount.current)mount.current.innerHTML=""};
+  return ()=>{active=false;cancelAnimationFrame(engine.current);window.removeEventListener("keydown",onKeyDown);window.removeEventListener("keyup",onKeyUp);window.removeEventListener("blur",clearKeys);document.removeEventListener("visibilitychange",clearKeys);ro.disconnect();renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}});if(mount.current)mount.current.innerHTML=""};
  },[screen==="game",level,quality]);
  const current=LEVELS[level-1];
  const resume=()=>setPaused(false);
@@ -124,7 +125,7 @@ export default function CrystalQuest({onExit,studentName="Kaşif"}){
   <section className="cq-levels"><div className="cq-section-head"><div><small>KEŞİF HARİTASI</small><h2>Bölüm seç</h2></div><span>{save.completed.length} / 20 tamamlandı</span></div><div className="cq-level-grid">{LEVELS.map(l=><button key={l.id} disabled={l.id>save.unlocked} className={(l.id===level?"selected ":"")+(save.completed.includes(l.id)?"done":"")} onClick={()=>startLevel(l.id)}><small>BÖLÜM {String(l.id).padStart(2,"0")}</small><b>{l.name}</b><span>{l.id>save.unlocked?"🔒":save.completed.includes(l.id)?"✓ TAMAMLANDI":"▶ OYNA"}</span></button>)}</div></section>
   {showControls&&<div className="cq-controls"><b>KONTROLLER</b><span>W A S D / Ok tuşları: Hareket</span><span>SPACE: Zıpla</span><span>E: Kapı etkileşimi</span><span>ESC: Duraklat</span></div>}
   <section className="cq-footer-cards"><div><b>20</b><span>ÖZGÜN BÖLÜM</span></div><div><b>3B</b><span>GERÇEK ZAMANLI DÜNYA</span></div><div><b>∞</b><span>KEŞİF VE TEKRAR OYNAMA</span></div></section></main>}
-  {screen==="game"&&<main className="cq-game"><div className="cq-gamebar"><div><small>{current.biome.toUpperCase()} BÖLGESİ · BÖLÜM {String(level).padStart(2,"0")}</small><h2>{current.name}</h2></div><div className="cq-objectives"><span>◇ {hud.crystals}/{hud.required} KRİSTAL</span><span>♥ {hud.lives} CAN</span><span>◷ {Math.floor(hud.time)} SN</span></div><button onClick={()=>setPaused(true)}>Ⅱ</button></div><div className="cq-canvas" ref={mount}><div className="cq-loading">DÜNYA OLUŞTURULUYOR...</div></div><div className="cq-gamehint"><span>✦ GÖREV</span>{message}<span className="cq-controls-inline">WASD HAREKET · SPACE ZIPLA · ESC DURAKLAT</span></div></main>}
+  {screen==="game"&&<main className="cq-game"><div className="cq-gamebar"><div><small>{current.biome.toUpperCase()} BÖLGESİ · BÖLÜM {String(level).padStart(2,"0")}</small><h2>{current.name}</h2></div><div className="cq-objectives"><span>◇ {hud.crystals}/{hud.required} KRİSTAL</span><span>♥ {hud.lives} CAN</span><span>◷ {Math.floor(hud.time)} SN</span></div><button onClick={()=>setPaused(true)}>Ⅱ</button></div><div className="cq-canvas" ref={mount}><div className="cq-loading">DÜNYA OLUŞTURULUYOR...</div></div><div className="cq-gamehint"><span>✦ GÖREV</span>{message}<span className="cq-controls-inline">WASD / OKLAR HAREKET · SPACE ZIPLA · SHIFT HIZLAN · E ÇIKIŞ · ESC DURAKLAT</span></div></main>}
   {(paused||["result","failed","victory"].includes(screen))&&<div className="cq-overlay"><div className="cq-modal"><div className="cq-modal-mark">{screen==="victory"?"✦":screen==="result"?"◇":screen==="failed"?"♥":"Ⅱ"}</div><small>{screen==="victory"?"BÜYÜK USTALIK":screen==="result"?"BÖLÜM TAMAMLANDI":screen==="failed"?"ENERJİ TÜKENDİ":"OYUN DURAKLATILDI"}</small><h2>{screen==="victory"?"Zihin Kulesi'nin sırrını çözdün!":screen==="result"?"Harika iş, kaşif!":screen==="failed"?"Bir kez daha dene.":"Bir nefes molası."}</h2><p>{screen==="result"?"Kristaller toplandı, geçit açıldı. Yeni bölge seni bekliyor.":screen==="victory"?"20 bölümün tamamını bitirdin. Bu evren artık senin.":screen==="failed"?"Enerji kürelerinden kaç, hareketlerini planla ve yeniden dene.":"Macerana kaldığın yerden devam edebilirsin."}</p><div className="cq-modal-actions">{paused?<><button className="cq-primary" onClick={resume}>DEVAM ET</button><button className="cq-secondary" onClick={()=>setScreen("menu")}>HARİTAYA DÖN</button></>:screen==="result"?<><button className="cq-primary" onClick={next}>{level===20?"OYUNU BİTİR":"SONRAKİ BÖLÜM →"}</button><button className="cq-secondary" onClick={()=>setScreen("menu")}>HARİTAYA DÖN</button></>:screen==="failed"?<><button className="cq-primary" onClick={()=>startLevel(level)}>YENİDEN DENE</button><button className="cq-secondary" onClick={()=>setScreen("menu")}>HARİTAYA DÖN</button></>:<button className="cq-primary" onClick={()=>setScreen("menu")}>ANA MENÜ</button>}</div></div></div>}
   <footer className="cq-bottom"><span>© ZİHİN KAŞİFLERİ · KRİSTAL GÖREVİ</span><button onClick={()=>setShowControls(v=>!v)}>KONTROLLER</button><label>GRAFİK <select value={quality} onChange={e=>setQuality(e.target.value)}><option value="high">Yüksek</option><option value="medium">Orta</option><option value="low">Performans</option></select></label><button onClick={()=>setSound(v=>!v)}>SES {sound?"AÇIK":"KAPALI"}</button></footer>
  </div>
