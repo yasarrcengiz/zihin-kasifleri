@@ -288,3 +288,15 @@ body,.app-shell,.admin-shell{background:var(--ivory-100);color:var(--ink)}
 .admin-content{color:var(--ink)}
 .toolbar select,.modal select{background:var(--ivory-50);border-color:var(--ivory-200);color:var(--forest-900)}
 .footer{color:#899183}
+
+
+/* Featured 3D adventure entry */
+.crystal-feature{width:100%;display:flex;align-items:center;gap:18px;text-align:left;margin:0 0 26px;padding:20px 24px;border:1px solid rgba(205,224,190,.24);border-radius:20px;background:linear-gradient(112deg,#102b20 0%,#315a3d 58%,#687c4f 100%);color:#f7f5e9;box-shadow:0 16px 34px rgba(39,61,40,.16);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;min-height:104px}
+.crystal-feature:hover{transform:translateY(-3px);box-shadow:0 22px 42px rgba(39,61,40,.23)}
+.crystal-feature-icon{display:grid;place-items:center;flex:0 0 58px;height:58px;border-radius:17px;background:linear-gradient(145deg,#8ebd83,#d0d99a);color:#fff;font-size:30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.crystal-feature-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.crystal-feature-copy small{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#d9e6b5}
+.crystal-feature-copy strong{font-size:21px;font-weight:800;color:#fff}
+.crystal-feature-copy em{font-size:12px;font-style:normal;color:rgba(255,255,255,.78)}
+.crystal-feature-cta{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:900;letter-spacing:.7px;color:#e3efb5}
+@media(max-width:640px){.crystal-feature{padding:16px;gap:12px}.crystal-feature-icon{flex-basis:46px;height:46px}.crystal-feature-copy strong{font-size:17px}.crystal-feature-copy em{font-size:11px}.crystal-feature-cta{font-size:9px}}
