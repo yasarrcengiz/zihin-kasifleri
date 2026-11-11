@@ -7,7 +7,6 @@ import {
   Lightbulb, Grid3X3, WandSparkles, ShieldCheck, Trash2, X, Star
 } from "lucide-react";
 import "./style.css";
-import CategoryCrystal from "./CategoryCrystal.jsx";
 import NumbersMystery from "./NumbersMystery.jsx";
 import CrystalQuest from "./CrystalQuest.jsx";
 
