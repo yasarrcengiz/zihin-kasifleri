@@ -300,3 +300,26 @@ body,.app-shell,.admin-shell{background:var(--ivory-100);color:var(--ink)}
 .crystal-feature-copy em{font-size:12px;font-style:normal;color:rgba(255,255,255,.78)}
 .crystal-feature-cta{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:900;letter-spacing:.7px;color:#e3efb5}
 @media(max-width:640px){.crystal-feature{padding:16px;gap:12px}.crystal-feature-icon{flex-basis:46px;height:46px}.crystal-feature-copy strong{font-size:17px}.crystal-feature-copy em{font-size:11px}.crystal-feature-cta{font-size:9px}}
+
+/* Shape Detective: shuffled number mosaic drag-and-drop board */
+.shape-number-puzzle{width:min(100%,620px);margin:8px auto 0;padding:18px;border:1px solid #dfe6d9;border-radius:18px;background:linear-gradient(145deg,#fbfcf8,#eef3e9);box-shadow:0 12px 28px #243b2810;gap:14px}
+.shape-puzzle-meta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#657766;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.shape-puzzle-meta b{color:#3f704b;letter-spacing:0;font-size:11px}
+.shape-number-puzzle .shape-target-grid{width:100%;max-width:440px;grid-template-columns:repeat(var(--shape-cols,4),minmax(0,1fr));gap:7px;padding:11px;background:linear-gradient(145deg,#172b22,#294432);border:1px solid #49664e;border-radius:15px;box-shadow:inset 0 2px 12px #07150e80}
+.shape-number-puzzle .shape-target{width:auto;aspect-ratio:1;min-width:0;position:relative;border-radius:9px;background:#f7f8f2;border:1px solid #d8e0d3;color:#9ba99a;transition:background .16s,border-color .16s,transform .16s;cursor:pointer}
+.shape-number-puzzle .shape-target>span{font-size:clamp(11px,2vw,17px);font-weight:800;opacity:.35}
+.shape-number-puzzle .shape-target strong{font:900 clamp(15px,2.4vw,23px) Manrope,sans-serif;color:#fff;text-shadow:0 1px 2px #0003}
+.shape-number-puzzle .shape-target small{position:absolute;right:5px;bottom:3px;font-size:9px;color:#f3f6ed}
+.shape-number-puzzle .shape-target.empty-target{border:1px dashed #b6c5b1;background:#f8faf5}
+.shape-number-puzzle .shape-target.correct{background:linear-gradient(145deg,#5f8b62,#376344);border:1px solid #a5d3a2;box-shadow:inset 0 1px 5px #ffffff30}
+.shape-number-puzzle .shape-target.incorrect{background:linear-gradient(145deg,#b77b4d,#8d573b);border:1px solid #d5a37d}
+.shape-puzzle-divider{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #dce5d9;padding-top:12px;color:#617363;font-size:9px;font-weight:900;letter-spacing:1px}
+.shape-puzzle-divider small{font-size:9px;font-weight:500;letter-spacing:0;color:#859185}
+.shape-number-puzzle .shape-piece-tray{width:100%;min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;border:1px dashed #b7c7b2;border-radius:13px;background:#e8eee3}
+.shape-number-puzzle .shape-piece{width:clamp(38px,5vw,48px);height:clamp(38px,5vw,48px);font-size:15px;touch-action:manipulation;user-select:none;transition:transform .15s,box-shadow .15s,outline .15s}
+.shape-number-puzzle .shape-piece:hover{transform:translateY(-3px);box-shadow:0 8px 15px #263b2830}
+.shape-number-puzzle .shape-piece.piece-selected{outline:3px solid #345e3d;outline-offset:3px;transform:translateY(-3px)}
+.shape-puzzle-footer{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#748274;font-size:10px}
+.shape-puzzle-footer button{border:1px solid #cbd8c8;background:#f9fbf7;color:#466b4c;border-radius:8px;padding:7px 10px;font-size:9px;font-weight:800;cursor:pointer}
+.shape-notice{margin:0;color:#55775a;font-size:10px;font-weight:700;text-align:center}
+@media(max-width:560px){.shape-number-puzzle{padding:11px;gap:11px}.shape-number-puzzle .shape-target-grid{gap:5px;padding:7px}.shape-puzzle-divider{align-items:flex-start;flex-direction:column;gap:4px}.shape-number-puzzle .shape-piece-tray{gap:7px;padding:9px}}
