@@ -782,12 +782,12 @@ function ShapeDetective({studentName="Kaşif",onComplete}){
   const shapes=["tri","diamond","trapezoid","square","hex"];
   const shapeClip={tri:"polygon(50% 3%, 97% 94%, 3% 94%)",diamond:"polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%)",trapezoid:"polygon(25% 5%, 75% 5%, 98% 95%, 2% 95%)",square:"polygon(8% 8%, 92% 8%, 92% 92%, 8% 92%)",hex:"polygon(25% 3%, 75% 3%, 98% 50%, 75% 97%, 25% 97%, 2% 50%)"};
   const shapeName={tri:"Üçgen",diamond:"Eşkenar dörtgen",trapezoid:"Yamuk",square:"Kare",hex:"Altıgen"};
-  const [level,setLevel]=useState(1),[unlocked,setUnlocked]=useState(1),[placed,setPlaced]=useState({}),[pieces,setPieces]=useState([]),[selected,setSelected]=useState(null),[moves,setMoves]=useState(0),[seconds,setSeconds]=useState(0),[mistakes,setMistakes]=useState(0),[won,setWon]=useState(false),[notice,setNotice]=useState("Bir modül seç. Döndür, gerekiyorsa aynala ve doğru yuvaya yerleştir."),[hint,setHint]=useState(false);
+  const [level,setLevel]=useState(1),[unlocked,setUnlocked]=useState(1),[placed,setPlaced]=useState({}),[pieces,setPieces]=useState([]),[selected,setSelected]=useState(null),[moves,setMoves]=useState(0),[seconds,setSeconds]=useState(0),[mistakes,setMistakes]=useState(0),[crystals,setCrystals]=useState(0),[won,setWon]=useState(false),[notice,setNotice]=useState("Bir modül seç. Döndür, gerekiyorsa aynala ve doğru yuvaya yerleştir."),[hint,setHint]=useState(false);
   const count=Math.min(3+Math.floor((level-1)/3),7);
   const targets=useMemo(()=>Array.from({length:count},(_,i)=>({id:i,shape:shapes[(i*2+Math.floor(level/2))%shapes.length],rotation:((i*73+level*31)%8)*45,flip:((i+level)%3===0)})),[level,count]);
   const makePieces=()=>targets.map(t=>({id:t.id,home:t.id,shape:t.shape,rotation:(t.rotation+(((t.id+level)%2===0)?90:180))%360,flip:!t.flip})).sort((a,b)=>((((a.id*17+level*11+seed*19)%23))-(((b.id*17+level*11+seed*19)%23))));
   const [seed,setSeed]=useState(0);
-  useEffect(()=>{try{const p=JSON.parse(localStorage.getItem("zk-shape-detective-v3"))||{};setUnlocked(Math.max(1,Math.min(20,p.unlocked||1)))}catch{}},[]);
+  useEffect(()=>{try{const p=JSON.parse(localStorage.getItem("zk-shape-detective-v3"))||{};setUnlocked(Math.max(1,Math.min(20,p.unlocked||1)));setCrystals(p.crystals||0)}catch{}},[]);
   useEffect(()=>{setPieces(makePieces());setPlaced({});setSelected(null);setMoves(0);setMistakes(0);setSeconds(0);setWon(false);setHint(false);setNotice("Modülleri hedef yuvalara yerleştir. Yön ve ayna kontrolü de önemli.");},[level,seed]);
   useEffect(()=>{if(won)return;const id=setInterval(()=>setSeconds(v=>v+1),1000);return()=>clearInterval(id)},[won,level]);
   const fmt=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
@@ -799,7 +799,7 @@ function ShapeDetective({studentName="Kaşif",onComplete}){
     if(p.rotation!==t.rotation){setMistakes(v=>v+1);setNotice("Yön henüz doğru değil. Modülü 45° döndürerek hizala.");return}
     if(p.flip!==t.flip){setMistakes(v=>v+1);setNotice("Bu modülün ayna yüzü gerekiyor. ⇋ Aynala aracını kullan.");return}
     const next={...placed,[slot]:p.id};setPlaced(next);setPieces(old=>old.filter(x=>x.id!==p.id));setSelected(null);setMoves(v=>v+1);setNotice("Modül kilitlendi. Çekirdek dengesi güçleniyor.");
-    if(Object.keys(next).length===count){setWon(true);const newUnlocked=Math.max(unlocked,Math.min(20,level+1));setUnlocked(newUnlocked);try{localStorage.setItem("zk-shape-detective-v3",JSON.stringify({unlocked:newUnlocked,completed:level}))}catch{}onComplete?.({level,moves:moves+1,seconds});}
+    if(Object.keys(next).length===count){setWon(true);const newUnlocked=Math.max(unlocked,Math.min(20,level+1));setUnlocked(newUnlocked);setCrystals(v=>v+1);try{const old=JSON.parse(localStorage.getItem("zk-shape-detective-v3"))||{};localStorage.setItem("zk-shape-detective-v3",JSON.stringify({unlocked:newUnlocked,completed:level,crystals:(old.crystals||0)+1}))}catch{}onComplete?.({level,moves:moves+1,seconds});}
   };
   useEffect(()=>{const key=e=>{if(won||selected===null)return;if(["r","f","arrowleft","arrowright"].includes(e.key.toLowerCase())){e.preventDefault();if(e.key.toLowerCase()==="f")flip();else rotate()}if(e.key==="Escape")setSelected(null)};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key)},[selected,won,pieces]);
   const restart=()=>{setSeed(v=>v+1)};
@@ -808,7 +808,7 @@ function ShapeDetective({studentName="Kaşif",onComplete}){
   const dragStart=(e,p)=>{setSelected(p.id);e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(p.id))};
   const tier=level<=5?"KEŞİF":level<=10?"USTALIK":level<=15?"UZMAN":"EFSANE";
   return <section className="shape-detective sd-pro">
-    <header className="sd-pro-head"><div><span className="sd-eyebrow">GEOMETRİ KATEDRALİ · ŞEKİL DEDEKTİFİ</span><h2>Kristal Mimarı <small>Operasyon {String(level).padStart(2,"0")}</small></h2><p>Dağılmış geometrik çekirdeği yeniden inşa et. Her modülün biçimini, yönünü ve yüzünü analiz et.</p></div><div className="sd-pro-hud"><span><b>{Object.keys(placed).length}/{count}</b><small>MODÜL</small></span><span><b>{moves}</b><small>HAMLE</small></span><span><b>{fmt(seconds)}</b><small>SÜRE</small></span><span><b>{mistakes}</b><small>HATA</small></span></div></header>
+    <header className="sd-pro-head"><div><span className="sd-eyebrow">GEOMETRİ KATEDRALİ · ŞEKİL DEDEKTİFİ</span><h2>Kristal Mimarı <small>Operasyon {String(level).padStart(2,"0")}</small></h2><p>Dağılmış geometrik çekirdeği yeniden inşa et. Her modülün biçimini, yönünü ve yüzünü analiz et.</p></div><div className="sd-pro-hud"><span><b>{Object.keys(placed).length}/{count}</b><small>MODÜL</small></span><span><b>{moves}</b><small>HAMLE</small></span><span><b>{fmt(seconds)}</b><small>SÜRE</small></span><span><b>{mistakes}</b><small>HATA</small></span><span><b>◇ {crystals}</b><small>KRİSTAL</small></span></div></header>
     <div className="sd-pro-levels"><div><b>OPERASYON HARİTASI</b><small>{tier} · {level}/20</small></div><div className="sd-pro-level-row">{Array.from({length:20},(_,i)=>i+1).map(n=><button key={n} disabled={n>unlocked} className={(n===level?"active ":"")+(n<unlocked?"passed":"")} onClick={()=>setLevel(n)}>{n>unlocked?"🔒":n}</button>)}</div></div>
     <div className="sd-pro-mission"><div><span>GÖREV BRİFİNGİ</span><p>{level<6?"Temel geometrik modülleri tanı. Şekil, yön ve ayna yüzünü eşleştir.":level<11?"Modüller farklı açılarda geliyor. Her parçanın dönüş açısını dikkatle çöz.":level<16?"Aynalanmış modüller ve benzer geometriler bir arada. Acele etme, önce analiz et.":"Usta mimar operasyonu: yedi modül, karışık yönler ve sınırlı hata toleransı."}</p></div><div className="sd-pro-progress"><i style={{width:(Object.keys(placed).length/count*100)+"%"}}/></div></div>
     <div className="sd-pro-layout">
@@ -819,7 +819,7 @@ function ShapeDetective({studentName="Kaşif",onComplete}){
       </aside>
     </div>
     <p className={"sd-pro-notice "+(won?"success":"")}>{won?"✦ KRİSTAL ÇEKİRDEĞİ YENİDEN İNŞA EDİLDİ":notice}</p>
-    {won&&<div className="sd-pro-victory"><div><span>OPERASYON TAMAMLANDI</span><h3>Geometri ustalığı! ✦</h3><p>{moves+1} hamle · {fmt(seconds)} · {mistakes} hata</p><b>+{Math.max(30,160-mistakes*15-Math.max(0,moves-count)*2)} XP</b></div><div><button onClick={restart}>TEKRAR OYNA</button>{level<20&&<button className="next" onClick={next}>SONRAKİ OPERASYON →</button>}<button onClick={resetAll}>BAŞA DÖN</button></div></div>}
+    {won&&<div className="sd-pro-victory"><div><span>OPERASYON TAMAMLANDI</span><h3>Geometri ustalığı! ✦</h3><p>{moves+1} hamle · {fmt(seconds)} · {mistakes} hata</p><b>+{Math.max(30,160-mistakes*15-Math.max(0,moves-count)*2)} XP · +1 KRİSTAL</b></div><div><button onClick={restart}>TEKRAR OYNA</button>{level<20&&<button className="next" onClick={next}>SONRAKİ OPERASYON →</button>}<button onClick={resetAll}>BAŞA DÖN</button></div></div>}
     <footer className="sd-pro-footer"><span>KAŞİF: {studentName}</span><span>KLAVYE: R DÖNDÜR · F AYNALA · ESC SEÇİMİ KALDIR</span></footer>
   </section>;
 }
