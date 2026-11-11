@@ -826,7 +826,7 @@ function ShapeDetective({studentName="Kaşif",onComplete}){
 
 function CategoryArcade({category,studentName="Kaşif",onComplete}){
   if(category.id==="shapes") return <ShapeDetective studentName={studentName} onComplete={onComplete}/>;
-  if(category.id==="numbers") return <NumbersMystery studentName={studentName} onComplete={onComplete}/>;
+  if(category.id==="numbers") return <NumbersMystery studentName={studentName} onComplete={onComplete} onExit={()=>{window.dispatchEvent(new CustomEvent("zk:return-home"))}}/>;
   if(STUDIO_IDS.includes(category.id)) return <PuzzleStudio key={category.id} category={category} studentName={studentName} onComplete={onComplete}/>;
   return <CategoryArcadeClassic category={category} studentName={studentName} onComplete={onComplete}/>;
 }
