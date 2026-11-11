@@ -785,7 +785,7 @@ function ShapeDetective({studentName="Kaşif",onComplete}){
   const [level,setLevel]=useState(1),[unlocked,setUnlocked]=useState(1),[placed,setPlaced]=useState({}),[pieces,setPieces]=useState([]),[selected,setSelected]=useState(null),[moves,setMoves]=useState(0),[seconds,setSeconds]=useState(0),[mistakes,setMistakes]=useState(0),[won,setWon]=useState(false),[notice,setNotice]=useState("Bir modül seç. Döndür, gerekiyorsa aynala ve doğru yuvaya yerleştir."),[hint,setHint]=useState(false);
   const count=Math.min(3+Math.floor((level-1)/3),7);
   const targets=useMemo(()=>Array.from({length:count},(_,i)=>({id:i,shape:shapes[(i*2+Math.floor(level/2))%shapes.length],rotation:((i*73+level*31)%8)*45,flip:((i+level)%3===0)})),[level,count]);
-  const makePieces=()=>targets.map(t=>({id:t.id,home:t.id,shape:t.shape,rotation:(t.rotation+(((t.id+level)%2===0)?90:180))%360,flip:!t.flip})).sort((a,b)=>(((a.id*17+level*11)%23)-((b.id*17+level*11)%23)));
+  const makePieces=()=>targets.map(t=>({id:t.id,home:t.id,shape:t.shape,rotation:(t.rotation+(((t.id+level)%2===0)?90:180))%360,flip:!t.flip})).sort((a,b)=>((((a.id*17+level*11+seed*19)%23))-(((b.id*17+level*11+seed*19)%23))));
   const [seed,setSeed]=useState(0);
   useEffect(()=>{try{const p=JSON.parse(localStorage.getItem("zk-shape-detective-v3"))||{};setUnlocked(Math.max(1,Math.min(20,p.unlocked||1)))}catch{}},[]);
   useEffect(()=>{setPieces(makePieces());setPlaced({});setSelected(null);setMoves(0);setMistakes(0);setSeconds(0);setWon(false);setHint(false);setNotice("Modülleri hedef yuvalara yerleştir. Yön ve ayna kontrolü de önemli.");},[level,seed]);
