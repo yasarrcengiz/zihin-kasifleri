@@ -1,0 +1,65 @@
+/* Zihin Kasifleri | Studio visual system v2 */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--forest:#173b2c;--forest2:#24563e;--leaf:#78966a;--moss:#a6b88a;--earth:#8a6042;--clay:#b88962;--sand:#f3efe5;--paper:#fcfbf7;--ink:#202d25;--muted:#7e897f;--line:#e8e2d6;--gold:#d7b56d;--shadow:0 16px 38px rgba(38,54,39,.09)}
+body,.app-shell{background:radial-gradient(ellipse at 15% 0%,#e9eee2 0,transparent 35%),var(--sand)!important;color:var(--ink)!important}
+button{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+.topbar{background:rgba(252,251,247,.92)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(18px);box-shadow:0 4px 22px #273d2910}
+.brand,.side-brand{color:var(--forest)!important}.brand b{color:var(--earth)!important}
+.brand-icon,.brand-mark{background:linear-gradient(145deg,var(--forest2),#78966a)!important;box-shadow:0 9px 22px #173b2c30!important}
+.student-chip,.level-pill,.workshop-badge{background:#e6ecdf!important;color:var(--forest)!important}
+.icon-btn{background:#f1ede4!important;color:var(--earth)!important}
+.student-main{max-width:1240px!important;padding-top:34px!important}
+.welcome-banner{background:linear-gradient(115deg,#173b2c 0%,#28563e 55%,#617b55 100%)!important;border:1px solid #45694c;box-shadow:0 20px 42px #173b2c22!important;min-height:190px}
+.welcome-banner:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff20;border-radius:50%;right:7%;top:-180px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.welcome-banner h1{letter-spacing:-1.5px!important}.welcome-graphic{color:#d5e2bd!important;border-color:#ffffff30!important;background:linear-gradient(145deg,#ffffff18,#ffffff08)!important;box-shadow:inset 0 1px #ffffff20}
+.section-heading{margin:38px 0 18px!important}.section-heading h2,.panel-head h2{color:var(--forest)!important;letter-spacing:-.5px}
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:17px!important}
+.category-card{position:relative;isolation:isolate;min-height:190px;padding:23px!important;border:1px solid #e6e0d4!important;border-radius:19px!important;background:linear-gradient(145deg,#fffefa,#f8f5ed)!important;box-shadow:0 7px 18px #253b2a0b!important;overflow:hidden}
+.category-card:before{content:"";position:absolute;z-index:-1;inset:auto -35px -65px auto;width:155px;height:155px;border:1px solid #7e966c25;border-radius:42px;transform:rotate(28deg);transition:transform .35s ease,background .35s ease}
+.category-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,transparent 45%,#e5eadb55);opacity:0;transition:opacity .25s}
+.category-card:hover{transform:translateY(-6px)!important;border-color:#9daf8c!important;box-shadow:0 20px 38px #213b281c!important}
+.category-card:hover:before{transform:rotate(42deg) scale(1.15);background:#e3eadb55}.category-card:hover:after{opacity:1}
+.category-icon{width:49px!important;height:49px!important;border-radius:15px!important;background:linear-gradient(145deg,#e9efe3,#dce7d5)!important;color:var(--forest)!important;box-shadow:inset 0 1px #fff}
+.category-card:nth-child(3n+2) .category-icon{background:linear-gradient(145deg,#f2e9dd,#ead8c5)!important;color:var(--earth)!important}
+.category-card h3{font-size:15px!important;color:var(--forest)!important;margin-top:17px!important}
+.category-card p{font-size:12px!important;color:#7b857b!important;min-height:35px}
+.play-link{color:var(--earth)!important;font-size:11px!important;letter-spacing:.25px}
+.panel{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:19px!important;box-shadow:0 8px 24px #283b2c0a!important}
+.crystal-feature{width:100%;display:flex;align-items:center;gap:17px;text-align:left;margin-top:15px;padding:21px 24px;border:1px solid #456b4c;border-radius:19px;background:linear-gradient(110deg,#142f24,#315a3d 65%,#6b8055);color:#fff;box-shadow:0 16px 32px #173b2c22;cursor:pointer}
+.crystal-feature:hover{transform:translateY(-3px);box-shadow:0 22px 42px #173b2c30}
+.crystal-feature-icon{display:grid;place-items:center;flex:0 0 52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#d8e7b8,#83a66e);color:#23452f;font-size:28px}
+.crystal-feature-copy{display:grid;gap:4px;flex:1}.crystal-feature-copy small{font-size:9px;letter-spacing:1.3px;color:#d8e4bd;font-weight:800}.crystal-feature-copy strong{font:800 20px Manrope}.crystal-feature-copy em{font-style:normal;color:#d8e1d4;font-size:11px}.crystal-feature-cta{font-size:10px;letter-spacing:1px;font-weight:800;color:#e1eacb}
+.category-arcade{background:linear-gradient(145deg,#fffefa,#f6f3eb)!important;border-color:#dfd8ca!important;padding:27px!important}
+.arcade-head h2,.workshop-heading h2{color:var(--forest)!important;font-size:26px!important}
+.arcade-switch{background:#ece8de!important}.arcade-switch button.active{color:var(--forest)!important}
+.arcade-game{background:linear-gradient(145deg,#f8f7f0,#edf0e6)!important;border:1px solid #e2e5d9!important;border-radius:18px!important;padding:22px!important}
+.arcade-stage-top{background:linear-gradient(100deg,#173b2c,#315c40)!important;color:#dbe7c9!important;border-radius:12px;padding:13px 15px!important}
+.level-picker{background:#f8f6ef!important;border-color:#e5dfd2!important}
+.level-buttons button{background:#fffdf8!important;border-color:#e1dacd!important;color:#586858!important}
+.level-buttons button.active{background:var(--forest)!important;border-color:var(--forest)!important;color:white!important;box-shadow:0 5px 13px #173b2c30!important}
+.level-difficulty{color:var(--earth)!important}
+.primary-btn{background:linear-gradient(110deg,#214d36,#52764c)!important;box-shadow:0 7px 16px #214d3625!important;border-radius:12px!important}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 12px 23px #214d3633!important}
+.outline-btn{background:#fffdf8!important;border-color:#ddd5c7!important;color:var(--forest)!important}
+.game-tag.two-d{background:#e5eee2!important;color:#28583c!important}.game-tag.three-d{background:#eee5d9!important;color:#815a3d!important}
+.category-play-area{background:#fffdf8!important;border-color:#e5dfd2!important}
+.logic-token{background:#e6eee0!important;color:var(--forest)!important}
+.logic-token.token-1{background:#e7e2d6!important;color:var(--earth)!important}
+.game-drop-slot{background:#f2f0e8!important;border-color:#b7c4a8!important;color:var(--forest)!important}
+.game-drop-slot.filled-cell{background:#e4efe2!important;border-color:#70966f!important;color:#28563b!important}
+.piece-tray,.shape-piece-tray{background:#ecebe2!important}
+.drag-piece{background:linear-gradient(145deg,#537b55,#234d36)!important}
+.maze-board{background:#dfe6d9!important}.maze-cell{background:#fbfaf5!important;border-color:#d2d9ca!important}.maze-cell.wall{background:#344c3c!important;border-color:#344c3c!important}.maze-cell.path{background:#dcebd7!important;border-color:#79a176!important;color:#28563b!important}
+.attention-board{background:#e9ede4!important}.attention-cell{background:#fffefa!important;border-color:#dce3d6!important}.attention-cell.found{background:#e3efdf!important;border-color:#719a70!important;color:#28563b!important}
+.drag-board{background:#e5e9df!important}.drag-cell.target-cell{background:#edf2e8!important;border-color:#78966a!important}.drag-cell.filled-cell{background:#dfeadd!important}
+.shape-target-grid{background:#e5e9df!important}.shape-target.correct{background:#dcebd9!important;border-color:#6f966e!important;color:#28563b!important}
+.arcade-cube-stage,.cube-stage{background:radial-gradient(circle,#e3eadb,#f7f5ed 70%)!important}
+.feedback.good,.game-success,.drag-success{background:#e5f1e1!important;color:#28583c!important}
+.feedback.bad,.game-hint{background:#f4eadb!important;color:#855d3d!important}
+.progress-track{background:#e9e6dc!important}.progress-track>div{background:linear-gradient(90deg,#315d40,#a1b77d)!important}
+.footer{color:#9b9a8b!important}
+.admin-shell{background:var(--sand)!important}.sidebar{background:linear-gradient(180deg,#173b2c,#10291f)!important}.nav-item.active,.nav-item:hover{background:#315a40!important}.nav-item.active svg{color:#d6e4b9!important}
+.admin-content{color:var(--ink)}.admin-top h1{color:var(--forest)!important}.admin-tag{background:#e5eee1!important;color:var(--forest)!important}
+.metric-icon{background:#e6eee0!important;color:var(--forest)!important}.class-badge{background:#e8eee2!important;color:var(--forest)!important}
+@media(max-width:900px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){.category-grid{grid-template-columns:1fr!important}.category-card{min-height:160px!important}.welcome-banner{min-height:160px}.crystal-feature{padding:16px;gap:12px}.crystal-feature-cta{display:none}.crystal-feature-copy strong{font-size:17px}.arcade-game{padding:13px!important}}
