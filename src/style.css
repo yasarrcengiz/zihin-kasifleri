@@ -587,3 +587,69 @@ body,.app-shell{background:#f3f0e6;color:#24372b}
 .login-tabs button:not(.active){color:#9ba4b8}
 .login-tabs button.active{color:#244b35;font-weight:800}
 .login-tabs button.active:after{content:"";position:absolute;bottom:-14px;left:0;right:0;height:3px;background:#64865e;border-radius:4px}
+
+
+/* Full-screen game experience: desktop and mobile */
+.game-fullscreen{
+  position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;
+  width:100%;height:100%;height:100dvh;overflow:hidden;
+  background:#f7f6f0;color:#203b2b;
+}
+.game-fullscreen-bar{
+  position:relative;z-index:3;flex:0 0 auto;min-height:58px;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+  padding:8px max(18px,env(safe-area-inset-right)) 8px max(18px,env(safe-area-inset-left));
+  background:rgba(255,254,250,.96);border-bottom:1px solid #e7e4da;
+  box-shadow:0 4px 18px #1b38200c;
+}
+.game-fullscreen-bar>strong{font-size:14px;color:#244b35;text-align:center}
+.game-fullscreen-bar>span{justify-self:end;font-size:9px;letter-spacing:1.4px;font-weight:900;color:#71866b}
+.game-fullscreen-back{
+  justify-self:start;border:1px solid #dfe6d9;border-radius:10px;background:#f4f6ef;
+  color:#315b3d;padding:10px 13px;font:700 12px inherit;cursor:pointer;
+}
+.game-fullscreen-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 22px calc(24px + env(safe-area-inset-bottom))}
+.game-fullscreen-content>.cq-shell,.game-fullscreen-content>.category-arcade{
+  width:100%;max-width:1440px;margin:0 auto 12px;
+}
+.game-fullscreen-content .cq-menu{max-width:1280px}
+.game-fullscreen-content .category-arcade{box-sizing:border-box}
+.game-fullscreen-content button{touch-action:manipulation}
+.game-fullscreen-content .touch-cube,.game-fullscreen-content canvas{touch-action:none}
+@media(max-width:760px){
+  .game-fullscreen-bar{min-height:54px;grid-template-columns:auto 1fr auto;gap:8px;padding:7px 10px}
+  .game-fullscreen-bar>strong{font-size:12px}
+  .game-fullscreen-bar>span{font-size:8px;letter-spacing:.8px}
+  .game-fullscreen-back{font-size:10px;padding:9px 10px;white-space:nowrap}
+  .game-fullscreen-content{padding:10px 10px calc(16px + env(safe-area-inset-bottom))}
+  .game-fullscreen-content .cq-shell{border-radius:14px;margin:0}
+  .game-fullscreen-content .cq-menu{padding:28px 16px 22px}
+  .game-fullscreen-content .cq-hero h1{font-size:clamp(44px,13vw,68px);letter-spacing:-2.5px}
+  .game-fullscreen-content .cq-art{position:relative;right:auto;top:auto;width:100%;height:190px;margin-top:10px}
+  .game-fullscreen-content .cq-crystal-art{font-size:112px}
+  .game-fullscreen-content .cq-levels{margin-top:28px}
+  .game-fullscreen-content .cq-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .game-fullscreen-content .cq-top{height:auto;min-height:54px;padding:9px 12px}
+  .game-fullscreen-content .cq-top-right{gap:7px}
+  .game-fullscreen-content .cq-menu,.game-fullscreen-content .category-arcade{min-width:0}
+  .game-fullscreen-content .arcade-head{padding:18px 15px}
+  .game-fullscreen-content .arcade-hud{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
+  .game-fullscreen-content .level-picker{padding:12px}
+  .game-fullscreen-content .level-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .game-fullscreen-content .level-buttons button{min-width:0;padding:8px 2px}
+  .game-fullscreen-content .arcade-game{padding:14px}
+  .game-fullscreen-content .arcade-3d-layout,.game-fullscreen-content .balance-play,
+  .game-fullscreen-content .shape-play,.game-fullscreen-content .category-play-area{min-width:0}
+  .game-fullscreen-content .game-drop-row,.game-fullscreen-content .piece-tray,
+  .game-fullscreen-content .shape-piece-tray{flex-wrap:wrap;justify-content:center}
+  .game-fullscreen-content .maze-board{width:min(100%,360px);margin-inline:auto}
+  .game-fullscreen-content .attention-board{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .game-fullscreen-content .arcade-actions{position:sticky;bottom:0;padding:10px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#fffefa 24%)}
+}
+@media(max-width:420px){
+  .game-fullscreen-bar>span{display:none}
+  .game-fullscreen-bar{grid-template-columns:auto 1fr}
+  .game-fullscreen-bar>strong{text-align:right}
+  .game-fullscreen-content .cq-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .game-fullscreen-content .arcade-hud{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
