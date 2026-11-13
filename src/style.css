@@ -606,7 +606,7 @@ body,.app-shell{background:#f3f0e6;color:#24372b}
 .game-fullscreen-bar>span{justify-self:end;font-size:9px;letter-spacing:1.4px;font-weight:900;color:#71866b}
 .game-fullscreen-back{
   justify-self:start;border:1px solid #dfe6d9;border-radius:10px;background:#f4f6ef;
-  color:#315b3d;padding:10px 13px;font:700 12px inherit;cursor:pointer;
+  color:#315b3d;padding:10px 13px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
 }
 .game-fullscreen-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 22px calc(24px + env(safe-area-inset-bottom))}
 .game-fullscreen-content>.cq-shell,.game-fullscreen-content>.category-arcade{
