@@ -70,3 +70,6 @@
 .cq-modal-mark{background:#c3d69d20;color:#c9dda5}.cq-modal p{color:#d0d8ca}
 .cq-bottom{border-color:#ffffff20;color:#9aa990}
 .cq-bottom select{border-color:#ffffff2c;background:#263b2a;color:#eef0e5}
+
+/* Sinematik görünüm: vinyet */
+.cq-canvas{position:relative}.cq-canvas::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at center,transparent 58%,#000000a8 100%)}
