@@ -12,7 +12,7 @@ import CrystalQuest from "./CrystalQuest.jsx";
 import PuzzleStudio,{STUDIO_IDS} from "./PuzzleStudio.jsx";
 
 const STORE = "zk-mvp-v1";
-const CLASS_OPTIONS = ["1/A","1/B","2/A","3/A","4/A","5/A","5/B","6/A","6/B","7/A","8/A"];
+const CLASS_OPTIONS = ["1/A","1/B","2/A","2/B","3/A","3/B","4/A","4/B","5/A","5/B","6/A","6/B","7/A","7/B","8/A","8/B"];
 const classIdFor = name => "class-" + String(name||"5/A").replace("/","").toLowerCase();
 const makeClasses = () => CLASS_OPTIONS.map(name=>({id:classIdFor(name),name,year:"2026-2027"}));
 const categories = [
