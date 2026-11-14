@@ -73,3 +73,27 @@
 
 /* Sinematik görünüm: vinyet */
 .cq-canvas{position:relative}.cq-canvas::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at center,transparent 58%,#000000a8 100%)}
+/* Native-feeling touch controls for Crystal Quest */
+.cq-touch-controls{display:none}
+.cq-canvas{touch-action:none}
+@media (pointer:coarse), (max-width:760px){
+ .cq-touch-controls{position:absolute;z-index:5;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:18px;pointer-events:none;user-select:none;-webkit-user-select:none}
+ .cq-joystick{position:relative;width:clamp(112px,31vw,156px);height:clamp(112px,31vw,156px);border-radius:50%;background:radial-gradient(circle,#dce8d51c 0 38%,#dce8d50c 39% 68%,#dce8d518 69%);border:1px solid #e5efd044;box-shadow:0 8px 28px #0004;pointer-events:auto;touch-action:none}
+ .cq-joystick-ring{position:absolute;inset:13%;border:1px solid #e5efd044;border-radius:50%;pointer-events:none}
+ .cq-joystick-thumb{position:absolute;width:38%;height:38%;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(145deg,#d4e3ae,#789568);border:2px solid #f4f4dfaa;box-shadow:0 4px 18px #0007;pointer-events:none}
+ .cq-touch-actions{display:flex;align-items:flex-end;gap:12px;pointer-events:auto}
+ .cq-touch-actions button{width:clamp(66px,18vw,88px);height:clamp(66px,18vw,88px);border-radius:50%;border:1px solid #e7efd477;color:#f8f6e9;font-weight:900;font-size:10px;letter-spacing:.5px;box-shadow:0 7px 24px #0005;touch-action:none;-webkit-tap-highlight-color:transparent}
+ .cq-touch-jump{background:linear-gradient(145deg,#9aaf71,#536f4e)}
+ .cq-touch-sprint{background:linear-gradient(145deg,#526d5b,#263f31);margin-bottom:13px}
+ .cq-touch-actions button:active{transform:scale(.94);filter:brightness(1.18)}
+ .cq-game{padding:12px}
+ .cq-canvas{height:min(67svh,650px);min-height:390px}
+ .cq-gamehint{font-size:10px}
+}
+@media(max-width:420px){
+ .cq-touch-controls{padding:12px}
+ .cq-joystick{width:112px;height:112px}
+ .cq-touch-actions{gap:8px}
+ .cq-touch-actions button{width:64px;height:64px;font-size:9px}
+ .cq-canvas{height:64svh;min-height:360px}
+}
