@@ -47,7 +47,7 @@ export default function CrystalQuest({onExit,studentName="Kaşif"}){
  const [level,setLevel]=useState(1),[screen,setScreen]=useState("menu"),[hud,setHud]=useState({crystals:0,required:3,lives:3,time:0}),[sound,setSound]=useState(true),[quality,setQuality]=useState("high"),[showControls,setShowControls]=useState(false),[message,setMessage]=useState("Kristalleri topla, çıkış kapısını aç!"),[final,setFinal]=useState(false),[paused,setPaused]=useState(false);
  progressRef.current={sound,level};pausedRef.current=paused;pausedRef.current=paused;
  useEffect(()=>{localStorage.setItem(SAVE_KEY,JSON.stringify(save))},[save]);
- const startLevel=(num)=>{setLevel(num);setHud({crystals:0,required:LEVELS[num-1].crystals,lives:Math.max(2,4-Math.floor((num-1)/7)),time:0});keys.current={};setPaused(false);setScreen("game");setMessage("Kristalleri topla, çıkış kapısını aç!");setFinal(false)};
+ const startLevel=(num)=>{touchRef.current={x:0,y:0,sprint:false};setJoy({x:0,y:0});setLevel(num);setHud({crystals:0,required:LEVELS[num-1].crystals,lives:Math.max(2,4-Math.floor((num-1)/7)),time:0});keys.current={};setPaused(false);setScreen("game");setMessage("Kristalleri topla, çıkış kapısını aç!");setFinal(false)};
  useEffect(()=>{
   if(screen!=="game"||!mount.current)return;
   const levelData=LEVELS[level-1],theme=THEMES[levelData.biome],{grid,route}=makeGrid(levelData);
